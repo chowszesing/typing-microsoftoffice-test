@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>初級文員電腦技能與文字輸入測試</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft JhengHei", "PingFang SC", sans-serif;
+      background: #f1f5f9;
+      margin: 0;
+      padding: 24px 16px;
+      color: #1e293b;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 36px 32px;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      color: #0f172a;
+      font-size: 24px;
+      margin-top: 0;
+      margin-bottom: 8px;
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 12px;
+    }
+    h2 {
+      color: #1e40af;
+      font-size: 18px;
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+    .section {
+      margin-bottom: 30px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .form-group { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    input[type="text"], input[type="email"], input[type="tel"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus, textarea:focus, select:focus {
+      border-color: #2563eb;
+    }
+    .sample-box {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      padding: 14px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+      color: #334155;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .timer-badge {
+      display: inline-block;
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .timer-badge.done {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .btn {
+      background: #2563eb;
+      color: #ffffff;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .notice {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .monitor-pill {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn-finish {
+      background: #f1f5f9;
+      color: #1e40af;
+      border: 1px solid #cbd5e1;
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+    .btn-finish:hover { background: #e2e8f0; }
+    .btn-finish:disabled { background: #f8fafc; color: #94a3b8; cursor: not-allowed; }
+    .typing-result {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #065f46;
+      display: none;
+    }
+    .typing-result.show { display: block; }
+    .typing-result .big { font-size: 20px; font-weight: 700; margin-right: 6px; }
+
+    /* ===== 4.1 擬真 A4 Word 編輯器樣式 ===== */
+    .sub-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 24px 0 10px;
+    }
+    .task-guide {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 12px 16px;
+      border-radius: 0 4px 4px 0;
+      font-size: 13.5px;
+      color: #1e3a8a;
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+    .word-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-bottom: none;
+      padding: 8px 12px;
+      border-radius: 4px 4px 0 0;
+    }
+    .word-toolbar button, .word-toolbar select {
+      width: auto;
+      padding: 5px 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      color: #334155;
+    }
+    .word-toolbar button:hover { background: #e2e8f0; border-color: #94a3b8; }
+    .word-toolbar button.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    .toolbar-divider { width: 1px; height: 20px; background: #cbd5e1; margin: 0 4px; }
+    .word-workspace {
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      border-radius: 0 0 4px 4px;
+      padding: 24px 16px;
+      overflow-x: auto;
+    }
+    .a4-paper {
+      width: 680px;
+      max-width: 100%;
+      min-height: 340px;
+      margin: 0 auto;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+      padding: 44px 52px;
+      box-sizing: border-box;
+      outline: none;
+      color: #0f172a;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+    .a4-paper p {
+      margin: 0 0 12px 0;
+      min-height: 1.2em;
+    }
+
+    /* ===== 4.2 Excel 試算表樣式 ===== */
+    #excel-wrapper {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      background: #ffffff;
+      overflow-x: auto;
+    }
+    .excel-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 8px 12px;
+    }
+    .fx-label {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: bold;
+      color: #2563eb;
+      font-size: 15px;
+      padding: 0 4px;
+    }
+    .fx-cell-ref {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 36px;
+      text-align: center;
+    }
+    .fx-formula-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 5px 10px !important;
+      font-family: Consolas, monospace;
+    }
+    .fx-btn {
+      width: auto;
+      padding: 5px 12px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fx-btn:hover { background: #e2e8f0; }
+    .fx-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    .sheet-table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      table-layout: fixed;
+    }
+    .sheet-table th {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 6px;
+      color: #475569;
+      font-weight: 700;
+      text-align: center;
+    }
+    .sheet-table td {
+      border: 1px solid #cbd5e1;
+      padding: 0;
+      height: 34px;
+      box-sizing: border-box;
+      cursor: cell;
+      position: relative;
+    }
+    .cell-display {
+      padding: 7px 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      height: 100%;
+      box-sizing: border-box;
+    }
+    .cell-inline-input {
+      width: 100% !important;
+      height: 100% !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 0 8px !important;
+      font-family: Consolas, monospace;
+      font-size: 13.5px;
+      background: #ffffff;
+      box-sizing: border-box;
+    }
+    .sheet-table td.row-header {
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 700;
+      text-align: center;
+      width: 44px;
+      cursor: default;
+    }
+    .sheet-table td.selected-cell {
+      outline: 2px solid #2563eb;
+      outline-offset: -2px;
+      background: #eff6ff;
+    }
+    .num-cell { text-align: right; }
+    .bold-cell { font-weight: 700; background: #f8fafc; }
+
+    .excel-hint {
+      font-size: 12px;
+      color: #64748b;
+      padding: 6px 12px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* ===== 離線成績報告區塊 ===== */
+    .report-panel {
+      display: none;
+      margin-top: 28px;
+      padding: 24px;
+      border: 2px solid #2563eb;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .report-panel.show { display: block; }
+    .report-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .report-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .report-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 15px;
+      color: #1e40af;
+    }
+    .status-pass { color: #15803d; font-weight: 700; }
+    .status-fail { color: #b91c1c; font-weight: 700; }
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-secondary {
+      background: #ffffff;
+      color: #1e40af;
+      border: 1px solid #2563eb;
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #eff6ff; }
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      z-index: 9999;
+      display: none;
+    }
+    .toast-msg.show { display: block; }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .container { box-shadow: none; padding: 0; }
+      .btn, .btn-finish, .report-actions, .word-toolbar, .excel-toolbar, .excel-hint { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>初級文員電腦技能與文字輸入測試</h1>
+  <div class="notice">
+    <span>本測驗支援完全離線操作，包含：個人基本資料登記、文字輸入速度測試（中/英）以及 Microsoft Word / Excel 實務操作考核。請親手操作，系統已啟用作弊監控機制。</span>
+    <span class="monitor-pill" id="monitorBadge">監控狀態：正常（離線模式）</span>
+  </div>
+
+  <form id="quizForm">
+    <!-- 第一部分：個人資料登記 -->
+    <div class="section">
+      <h2>一、 候選人資料</h2>
+      <div class="form-group">
+        <label for="candName">中文姓名 *</label>
+        <input type="text" id="candName" required placeholder="例：陳大文 / LEE Ho Wai">
+      </div>
+      <div class="form-group">
+        <label for="candPhone">聯絡電話 *</label>
+        <input type="tel" id="candPhone" required placeholder="例：91234567">
+      </div>
+      <div class="form-group">
+        <label for="candEmail">電子郵箱 *</label>
+        <input type="email" id="candEmail" required placeholder="例：candidate@example.com">
+      </div>
+    </div>
+
+    <!-- 第二部分：中文打字測試 -->
+    <div class="section">
+      <h2>二、 中文打字測驗（限時 3 分鐘）</h2>
+      <div class="timer-badge" id="zhTimer">剩餘時間：03:00</div>
+      <div class="sample-box" id="zhSample">
+        辦公室內部通知：2026年度中秋節提早下班安排。各位同事：為慶祝中秋佳節，公司將於2026年9月25日（星期五）作出特別工作安排。當日辦公時間將提早於下午4時正結束。各部門請確保於離開前關閉所有電腦設備及電源。緊急聯絡電話請致電接待處內線：8888。祝大家中秋節快樂！
+      </div>
+      <textarea
+        id="zhInput"
+        rows="4"
+        placeholder="點擊此處並親手輸入上方文字（系統將自動啟動計時，嚴禁貼上或拖曳）..."
+        onpaste="return false;"
+        ondrop="return false;"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"></textarea>
+      <div class="typing-actions">
+        <button type="button" class="btn-finish" id="zhFinishBtn">完成中文打字（停止計時）</button>
+      </div>
+      <div class="typing-result" id="zhResult"></div>
+    </div>
+
+    <!-- 第三部分：英文打字測試 -->
+    <div class="section">
+      <h2>三、 英文打字測驗（限時 3 分鐘）</h2>
+      <div class="timer-badge" id="enTimer">剩餘時間：03:00</div>
+      <div class="sample-box" id="enSample">
+        Office Internal Notice: Early Release Arrangement for Mid-Autumn Festival 2026. Dear colleagues, please be informed that office hours will end early at 4:00 PM on Friday, 25 September 2026. Please make sure all computer equipment and power switches are switched off before leaving. Emergency contact extension: 8888. Wishing you all a Happy Mid-Autumn Festival!
+      </div>
+      <textarea
+        id="enInput"
+        rows="4"
+        placeholder="Click here to type the English text above (Paste and drag are disabled)..."
+        onpaste="return false;"
+        ondrop="return false;"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"></textarea>
+      <div class="typing-actions">
+        <button type="button" class="btn-finish" id="enFinishBtn">完成英文打字（停止計時）</button>
+      </div>
+      <div class="typing-result" id="enResult"></div>
+    </div>
+
+    <!-- 第四部分：Word & Excel 實務操作 -->
+    <div class="section">
+      <h2>四、 Microsoft Word &amp; Excel 實務操作考核</h2>
+
+      <!-- 4.1 Word 實操 -->
+      <div class="sub-title">4.1 [Microsoft Word] 公文段落與格式排版實作</div>
+      <div class="task-guide">
+        <strong>操作要求（請在下方 A4 紙張中點擊或反白選取對應段落，再按工具欄按鈕排版）：</strong><br>
+        1. 將標題「<strong>內部通知</strong>」設為：<strong>置中對齊</strong>、<strong>加粗（B）</strong>、字號調整為 <strong>20px</strong>。<br>
+        2. 將正文段落「茲因業務需要……」調整為 <strong>1.5 倍行距</strong>。<br>
+        3. 將最後兩行落款「<strong>行政部 啟</strong>」及「<strong>2026年9月15日</strong>」設為 <strong>靠右對齊</strong>。
+      </div>
+
+      <div class="word-toolbar">
+        <button type="button" onmousedown="event.preventDefault(); applyWordStyle('bold')"><strong>B</strong> 加粗</button>
+        <button type="button" onmousedown="event.preventDefault(); applyWordStyle('italic')"><em>I</em> 斜體</button>
+        <button type="button" onmousedown="event.preventDefault(); applyWordStyle('underline')"><u>U</u> 底線</button>
+        <select id="wordFontSize" onchange="applyWordStyle('fontSize', this.value)" title="字號">
+          <option value="14px">字號: 14px</option>
+          <option value="16px">字號: 16px</option>
+          <option value="18px">字號: 18px</option>
+          <option value="20px">字號: 20px (標題)</option>
+          <option value="22px">字號: 22px</option>
+        </select>
+        <div class="toolbar-divider"></div>
+        <button type="button" onmousedown="event.preventDefault(); applyWordStyle('align', 'left')">靠左對齊</button>
+        <button type="button" onmousedown="event.preventDefault(); applyWordStyle('align', 'center')">置中對齊</button>
+        <button type="button" onmousedown="event.preventDefault(); applyWordStyle('align', 'right')">靠右對齊</button>
+        <div class="toolbar-divider"></div>
+        <button type="button" onmousedown="event.preventDefault(); applyWordStyle('lineHeight', '1.2')">1.0 倍行距</button>
+        <button type="button" onmousedown="event.preventDefault(); applyWordStyle('lineHeight', '1.5')">1.5 倍行距</button>
+        <button type="button" onmousedown="event.preventDefault(); applyWordStyle('lineHeight', '2.0')">2.0 倍行距</button>
+      </div>
+
+      <div class="word-workspace">
+        <div class="a4-paper" id="wordEditor" contenteditable="true" spellcheck="false">
+          <p id="wp-title">內部通知</p>
+          <p id="wp-body">茲因業務需要，公司將於2026年10月1日起實施全新檔案管理及電子存檔制度。請各部門同事於本月底前完成現有紙本文件之分類、掃描及歸檔工作，並將電子副本上傳至內部共用系統。如有任何疑問，請與行政部聯絡。</p>
+          <p id="wp-closing">特此通知。</p>
+          <p id="wp-dept">行政部 啟</p>
+          <p id="wp-date">2026年9月15日</p>
+        </div>
+      </div>
+
+      <!-- 4.2 Excel 實操 -->
+      <div class="sub-title">4.2 [Microsoft Excel] 試算表公式與格式實作</div>
+      <div class="task-guide">
+        <strong>操作要求（點擊儲存格可直接雙擊輸入，或於上方 fx 公式欄輸入公式後按 Enter）：</strong><br>
+        1. 在 <strong>D2</strong> 至 <strong>D5</strong> 儲存格使用乘法公式（例如 <code>=B2*C2</code>）計算各項目的小計金額。<br>
+        2. 在 <strong>D6</strong> 儲存格使用加總公式（例如 <code>=SUM(D2:D5)</code>）計算總採購金額。<br>
+        3. 將標題列（<strong>A1:E1</strong>）及總計列（<strong>A6</strong>、<strong>D6</strong>）設為 <strong>加粗（B）</strong>，並為金額欄位保持靠右對齊。
+      </div>
+
+      <div id="excel-wrapper">
+        <div class="excel-toolbar">
+          <span class="fx-cell-ref" id="fxCellRef">D2</span>
+          <span class="fx-label">fx</span>
+          <input type="text" class="fx-formula-input" id="fxFormulaInput" placeholder="輸入數值或公式（例：=B2*C2 或 =SUM(D2:D5)），按 Enter 確認">
+          <button type="button" class="fx-btn" id="fxBoldBtn"><strong>B</strong> 加粗</button>
+          <button type="button" class="fx-btn" id="fxNumBtn">靠右 / 數值</button>
+          <button type="button" class="fx-btn" id="fxSumBtn">&Sigma; 自動加總</button>
+        </div>
+        <table class="sheet-table" id="excelTable">
+          <thead>
+            <tr>
+              <th style="width: 44px;"></th>
+              <th style="width: 24%;">A</th>
+              <th style="width: 18%;">B</th>
+              <th style="width: 14%;">C</th>
+              <th style="width: 20%;">D</th>
+              <th style="width: 24%;">E</th>
+            </tr>
+          </thead>
+          <tbody id="excelBody"></tbody>
+        </table>
+        <div class="excel-hint">提示：支援公式 <code>=B2*C2</code>、<code>=SUM(D2:D5)</code>、<code>=AVERAGE(...)</code>、<code>=MAX(...)</code>、<code>=MIN(...)</code> 及四則運算；雙擊儲存格或直接鍵盤輸入即可編輯。</div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn" id="submitBtn">提交測驗並生成離線成績報告</button>
+  </form>
+
+  <!-- 離線成績報告面板 -->
+  <div class="report-panel" id="finalReport">
+    <div class="report-header">
+      <h2 style="margin:0;">測驗成績與實務評核報告（離線版）</h2>
+      <span class="monitor-pill" id="reportTimestamp"></span>
+    </div>
+    <div class="report-grid" id="reportGrid"></div>
+    <div class="report-actions">
+      <button type="button" class="btn-secondary" id="downloadHtmlBtn">下載成績單 (.html)</button>
+      <button type="button" class="btn-secondary" id="downloadJsonBtn">匯出完整數據 (.json)</button>
+      <button type="button" class="btn-secondary" id="printReportBtn">列印 / 另存 PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-msg" id="toastMsg"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ===== 通用提示 (取代 alert) =====
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById('toastMsg');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove('show');
+    }, 3200);
+  }
+
+  // ===== 作弊監控 =====
+  var antiCheat = {
+    pasteAttempts: 0,
+    dropAttempts: 0,
+    tabSwitches: 0
+  };
+
+  function updateMonitorBadge() {
+    var badge = document.getElementById('monitorBadge');
+    if (!badge) return;
+    var total = antiCheat.pasteAttempts + antiCheat.dropAttempts + antiCheat.tabSwitches;
+    if (total === 0) {
+      badge.textContent = '監控狀態：正常（離線模式）';
+      badge.style.color = '#475569';
+      badge.style.background = '#f1f5f9';
+    } else {
+      badge.textContent = '監控紀錄：異常操作 ' + total + ' 次（貼上/拖曳 ' + (antiCheat.pasteAttempts + antiCheat.dropAttempts) + '，切換視窗 ' + antiCheat.tabSwitches + '）';
+      badge.style.color = '#b91c1c';
+      badge.style.background = '#fee2e2';
+    }
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      antiCheat.tabSwitches += 1;
+      updateMonitorBadge();
+    }
+  });
+
+  ['zhInput', 'enInput'].forEach(function (id) {
+    var ta = document.getElementById(id);
+    if (!ta) return;
+    ta.addEventListener('paste', function (e) {
+      e.preventDefault();
+      antiCheat.pasteAttempts += 1;
+      updateMonitorBadge();
+      showToast('系統已攔截貼上操作，請親手輸入文字！');
+    });
+    ta.addEventListener('drop', function (e) {
+      e.preventDefault();
+      antiCheat.dropAttempts += 1;
+      updateMonitorBadge();
+      showToast('系統已攔截拖曳操作，請親手輸入文字！');
+    });
+  });
+
+  // ===== 打字測驗模組 (中文 / 英文) =====
+  var typingStates = {};
+
+  function normalizeText(str) {
+    return (str || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function calcCharAccuracy(sample, typed) {
+    var s = sample.replace(/\r?\n/g, '').trim();
+    var t = typed.replace(/\r?\n/g, '').trim();
+    if (!t.length) return { accuracy: 0, correct: 0, targetLen: s.length, typedLen: 0 };
+
+    // LCS / DP 簡易字元比對，避免漏打一個字導致後面全錯
+    var m = s.length;
+    var n = t.length;
+    var prev = new Array(n + 1);
+    var curr = new Array(n + 1);
+    for (var j = 0; j <= n; j++) prev[j] = j;
+
+    for (var i = 1; i <= m; i++) {
+      curr[0] = i;
+      var sc = s.charAt(i - 1);
+      for (var k = 1; k <= n; k++) {
+        if (sc === t.charAt(k - 1)) {
+          curr[k] = prev[k - 1];
+        } else {
+          curr[k] = 1 + Math.min(prev[k - 1], prev[k], curr[k - 1]);
+        }
+      }
+      var tmp = prev;
+      prev = curr;
+      curr = tmp;
+    }
+
+    var dist = prev[n];
+    var compareLen = Math.max(t.length, 1);
+    var matched = Math.max(0, t.length - dist);
+    // 若輸入長度遠少於原文，準確率按已輸入字元對照編輯距離比例計算
+    var ratio = Math.max(0, Math.min(100, Math.round(((compareLen - Math.min(dist, compareLen)) / compareLen) * 100)));
+    if (dist <= m - t.length && t.length < m) {
+      // 只是還沒打完，計算已打部分與前綴的相似度
+      var prefix = s.slice(0, t.length);
+      var pCorrect = 0;
+      for (var idx = 0; idx < t.length; idx++) {
+        if (t.charAt(idx) === prefix.charAt(idx)) pCorrect++;
+      }
+      ratio = Math.max(ratio, Math.round((pCorrect / t.length) * 100));
+    }
+
+    return {
+      accuracy: ratio,
+      correct: matched,
+      targetLen: m,
+      typedLen: n
+    };
+  }
+
+  function formatMMSS(sec) {
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function setupTypingTest(cfg) {
+    var timerEl = document.getElementById(cfg.timerId);
+    var sampleEl = document.getElementById(cfg.sampleId);
+    var inputEl = document.getElementById(cfg.inputId);
+    var finishBtn = document.getElementById(cfg.finishBtnId);
+    var resultEl = document.getElementById(cfg.resultId);
+    var limitSec = 180;
+
+    var state = {
+      started: false,
+      finished: false,
+      remaining: limitSec,
+      elapsed: 0,
+      intervalId: null,
+      summary: null
+    };
+    typingStates[cfg.key] = state;
+
+    function finishTest(autoByTimeout) {
+      if (state.finished) return;
+      state.finished = true;
+      if (state.intervalId) {
+        clearInterval(state.intervalId);
+        state.intervalId = null;
+      }
+      var elapsedSec = state.started ? Math.max(1, limitSec - state.remaining) : 0;
+      state.elapsed = elapsedSec;
+      inputEl.readOnly = true;
+      finishBtn.disabled = true;
+      timerEl.classList.add('done');
+      timerEl.textContent = autoByTimeout ? '時間到（已自動結束）' : '已完成（耗時 ' + formatMMSS(elapsedSec) + '）';
+
+      var sampleText = cfg.isEnglish ? normalizeText(sampleEl.textContent) : sampleEl.textContent.replace(/\s+/g, '').trim();
+      var typedText = cfg.isEnglish ? normalizeText(inputEl.value) : inputEl.value.replace(/\s+/g, '').trim();
+      var stats = calcCharAccuracy(sampleText, typedText);
+      var mins = elapsedSec > 0 ? elapsedSec / 60 : 1;
+
+      var speedVal = 0;
+      var unitLabel = '';
+      if (cfg.isEnglish) {
+        speedVal = elapsedSec > 0 ? Math.round((stats.typedLen / 5) / mins) : 0;
+        unitLabel = 'WPM（標準字/分鐘）';
+      } else {
+        speedVal = elapsedSec > 0 ? Math.round(stats.typedLen / mins) : 0;
+        unitLabel = '字/分鐘 (CPM)';
+      }
+
+      state.summary = {
+        elapsedSec: elapsedSec,
+        typedLen: stats.typedLen,
+        targetLen: stats.targetLen,
+        accuracy: stats.accuracy,
+        speed: speedVal,
+        unit: unitLabel
+      };
+
+      resultEl.innerHTML =
+        '<span class="big">' + speedVal + '</span>' + unitLabel +
+        ' ｜ 準確率：<strong>' + stats.accuracy + '%</strong>' +
+        ' ｜ 已輸入：<strong>' + stats.typedLen + '</strong> / ' + stats.targetLen + ' 字元' +
+        ' ｜ 用時：<strong>' + formatMMSS(elapsedSec) + '</strong>';
+      resultEl.classList.add('show');
+    }
+
+    function startTimer() {
+      if (state.started || state.finished) return;
+      state.started = true;
+      state.intervalId = setInterval(function () {
+        state.remaining -= 1;
+        timerEl.textContent = '剩餘時間：' + formatMMSS(Math.max(0, state.remaining));
+        if (state.remaining <= 0) {
+          finishTest(true);
+        }
+      }, 1000);
+    }
+
+    inputEl.addEventListener('input', function () {
+      if (!state.started && !state.finished) {
+        startTimer();
+      }
+    });
+
+    finishBtn.addEventListener('click', function () {
+      finishTest(false);
+    });
+
+    state.forceFinish = function () {
+      if (!state.finished) finishTest(false);
+    };
+  }
+
+  setupTypingTest({
+    key: 'zh',
+    timerId: 'zhTimer',
+    sampleId: 'zhSample',
+    inputId: 'zhInput',
+    finishBtnId: 'zhFinishBtn',
+    resultId: 'zhResult',
+    isEnglish: false
+  });
+
+  setupTypingTest({
+    key: 'en',
+    timerId: 'enTimer',
+    sampleId: 'enSample',
+    inputId: 'enInput',
+    finishBtnId: 'enFinishBtn',
+    resultId: 'enResult',
+    isEnglish: true
+  });
+
+  // ===== 4.1 Word 編輯器模組 =====
+  var lastWordParagraph = null;
+  var wordEditor = document.getElementById('wordEditor');
+
+  function getSelectedParagraphs() {
+    var sel = window.getSelection();
+    var paragraphs = [];
+    if (sel && sel.rangeCount > 0 && wordEditor.contains(sel.anchorNode)) {
+      var range = sel.getRangeAt(0);
+      var allP = wordEditor.querySelectorAll('p');
+      for (var i = 0; i < allP.length; i++) {
+        if (range.intersectsNode ? range.intersectsNode(allP[i]) : true) {
+          if (sel.containsNode(allP[i], true)) {
+            paragraphs.push(allP[i]);
+          }
+        }
+      }
+      if (paragraphs.length === 0) {
+        var node = sel.anchorNode;
+        while (node && node !== wordEditor) {
+          if (node.nodeName === 'P') {
+            paragraphs.push(node);
+            break;
+          }
+          node = node.parentNode;
+        }
+      }
+    }
+    if (paragraphs.length === 0 && lastWordParagraph && wordEditor.contains(lastWordParagraph)) {
+      paragraphs.push(lastWordParagraph);
+    }
+    if (paragraphs.length === 0) {
+      var firstP = wordEditor.querySelector('p');
+      if (firstP) paragraphs.push(firstP);
+    }
+    return paragraphs;
+  }
+
+  wordEditor.addEventListener('mouseup', function () {
+    var ps = getSelectedParagraphs();
+    if (ps.length > 0) lastWordParagraph = ps[0];
+  });
+  wordEditor.addEventListener('keyup', function () {
+    var ps = getSelectedParagraphs();
+    if (ps.length > 0) lastWordParagraph = ps[0];
+  });
+
+  window.applyWordStyle = function (type, value) {
+    wordEditor.focus();
+    var paragraphs = getSelectedParagraphs();
+    if (!paragraphs.length) return;
+
+    if (type === 'bold' || type === 'italic' || type === 'underline') {
+      var sel = window.getSelection();
+      if (sel && !sel.isCollapsed && wordEditor.contains(sel.anchorNode)) {
+        document.execCommand(type, false, null);
+      } else {
+        paragraphs.forEach(function (p) {
+          if (type === 'bold') {
+            p.style.fontWeight = p.style.fontWeight === 'bold' || p.style.fontWeight === '700' ? 'normal' : 'bold';
+          } else if (type === 'italic') {
+            p.style.fontStyle = p.style.fontStyle === 'italic' ? 'normal' : 'italic';
+          } else if (type === 'underline') {
+            p.style.textDecoration = p.style.textDecoration === 'underline' ? 'none' : 'underline';
+          }
+        });
+      }
+    } else if (type === 'fontSize') {
+      paragraphs.forEach(function (p) {
+        p.style.fontSize = value;
+      });
+    } else if (type === 'align') {
+      paragraphs.forEach(function (p) {
+        p.style.textAlign = value;
+      });
+    } else if (type === 'lineHeight') {
+      paragraphs.forEach(function (p) {
+        p.style.lineHeight = value;
+      });
+    }
+  };
+
+  function evaluateWordTasks() {
+    var titleEl = document.getElementById('wp-title');
+    var bodyEl = document.getElementById('wp-body');
+    var deptEl = document.getElementById('wp-dept');
+    var dateEl = document.getElementById('wp-date');
+
+    var titleCentered = titleEl && (titleEl.style.textAlign === 'center' || getComputedStyle(titleEl).textAlign === 'center');
+    var titleBold = false;
+    if (titleEl) {
+      var fw = titleEl.style.fontWeight || getComputedStyle(titleEl).fontWeight;
+      titleBold = fw === 'bold' || parseInt(fw, 10) >= 600 || !!titleEl.querySelector('b, strong');
+    }
+    var title20 = titleEl && (titleEl.style.fontSize === '20px' || parseFloat(getComputedStyle(titleEl).fontSize) === 20);
+    var task1 = !!(titleCentered && titleBold && title20);
+
+    var bodyLh = bodyEl ? (bodyEl.style.lineHeight || '') : '';
+    var task2 = bodyLh === '1.5' || Math.abs(parseFloat(getComputedStyle(bodyEl).lineHeight) / parseFloat(getComputedStyle(bodyEl).fontSize) - 1.5) < 0.08;
+
+    var deptRight = deptEl && (deptEl.style.textAlign === 'right' || getComputedStyle(deptEl).textAlign === 'right');
+    var dateRight = dateEl && (dateEl.style.textAlign === 'right' || getComputedStyle(dateEl).textAlign === 'right');
+    var task3 = !!(deptRight && dateRight);
+
+    return {
+      task1: task1,
+      task2: task2,
+      task3: task3,
+      passedCount: (task1 ? 1 : 0) + (task2 ? 1 : 0) + (task3 ? 1 : 0)
+    };
+  }
+
+  // ===== 4.2 Excel 試算表模組 =====
+  var COLS = ['A', 'B', 'C', 'D', 'E'];
+  var ROWS = 6;
+  var selectedRef = 'D2';
+  var sheetData = {};
+
+  function initSheetData() {
+    var initial = {
+      'A1': { raw: '項目名稱', bold: true, num: false },
+      'B1': { raw: '單價 (HK$)', bold: true, num: true },
+      'C1': { raw: '數量', bold: true, num: true },
+      'D1': { raw: '小計 (HK$)', bold: true, num: true },
+      'E1': { raw: '備註', bold: true, num: false },
+
+      'A2': { raw: 'A4影印紙 (箱)', bold: false, num: false },
+      'B2': { raw: '180', bold: false, num: true },
+      'C2': { raw: '5', bold: false, num: true },
+      'D2': { raw: '', bold: false, num: true },
+      'E2': { raw: '行政部', bold: false, num: false },
+
+      'A3': { raw: '原子筆 (盒)', bold: false, num: false },
+      'B3': { raw: '45', bold: false, num: true },
+      'C3': { raw: '10', bold: false, num: true },
+      'D3': { raw: '', bold: false, num: true },
+      'E3': { raw: '常用文具', bold: false, num: false },
+
+      'A4': { raw: '文件夾 (打)', bold: false, num: false },
+      'B4': { raw: '60', bold: false, num: true },
+      'C4': { raw: '8', bold: false, num: true },
+      'D4': { raw: '', bold: false, num: true },
+      'E4': { raw: '歸檔用', bold: false, num: false },
+
+      'A5': { raw: '墨盒 (個)', bold: false, num: false },
+      'B5': { raw: '320', bold: false, num: true },
+      'C5': { raw: '2', bold: false, num: true },
+      'D5': { raw: '', bold: false, num: true },
+      'E5': { raw: '彩色列印', bold: false, num: false },
+
+      'A6': { raw: '總計', bold: false, num: false },
+      'B6': { raw: '', bold: false, num: true },
+      'C6': { raw: '', bold: false, num: true },
+      'D6': { raw: '', bold: false, num: true },
+      'E6': { raw: '', bold: false, num: false }
+    };
+    for (var r = 1; r <= ROWS; r++) {
+      for (var c = 0; c < COLS.length; c++) {
+        var ref = COLS[c] + r;
+        sheetData[ref] = initial[ref] || { raw: '', bold: false, num: false };
+      }
+    }
+  }
+
+  function expandRange(startRef, endRef) {
+    var m1 = /^([A-E])([1-6])$/.exec(startRef.toUpperCase());
+    var m2 = /^([A-E])([1-6])$/.exec(endRef.toUpperCase());
+    if (!m1 || !m2) return [];
+    var c1 = COLS.indexOf(m1[1]);
+    var c2 = COLS.indexOf(m2[1]);
+    var r1 = parseInt(m1[2], 10);
+    var r2 = parseInt(m2[2], 10);
+    var minC = Math.min(c1, c2), maxC = Math.max(c1, c2);
+    var minR = Math.min(r1, r2), maxR = Math.max(r1, r2);
+    var refs = [];
+    for (var r = minR; r <= maxR; r++) {
+      for (var c = minC; c <= maxC; c++) {
+        refs.push(COLS[c] + r);
+      }
+    }
+    return refs;
+  }
+
+  function getNumericValue(ref, visited) {
+    var val = evalCell(ref, visited);
+    if (typeof val === 'number') return val;
+    if (typeof val === 'string' && val.trim() !== '' && !isNaN(Number(val))) {
+      return Number(val);
+    }
+    return 0;
+  }
+
+  function parseArgNumbers(argStr, visited) {
+    var nums = [];
+    var parts = argStr.split(',');
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i].trim();
+      if (!p) continue;
+      var rangeMatch = /^([A-E][1-6]):([A-E][1-6])$/i.exec(p);
+      if (rangeMatch) {
+        var refs = expandRange(rangeMatch[1], rangeMatch[2]);
+        for (var j = 0; j < refs.length; j++) {
+          var v = evalCell(refs[j], visited);
+          if (typeof v === 'number' && !isNaN(v)) nums.push(v);
+        }
+      } else if (/^[A-E][1-6]$/i.test(p)) {
+        var singleVal = evalCell(p.toUpperCase(), visited);
+        if (typeof singleVal === 'number' && !isNaN(singleVal)) nums.push(singleVal);
+      } else if (!isNaN(Number(p))) {
+        nums.push(Number(p));
+      }
+    }
+    return nums;
+  }
+
+  function evalCell(ref, visited) {
+    visited = visited || {};
+    if (visited[ref]) return '#REF!';
+    var cell = sheetData[ref];
+    if (!cell) return '';
+    var raw = (cell.raw || '').trim();
+    if (raw === '') return '';
+    if (raw.charAt(0) !== '=') {
+      return isNaN(Number(raw)) ? raw : Number(raw);
+    }
+
+    var nextVisited = {};
+    for (var k in visited) nextVisited[k] = true;
+    nextVisited[ref] = true;
+
+    var expr = raw.slice(1).trim();
+
+    // 處理函數: SUM, AVERAGE, MAX, MIN, COUNT
+    expr = expr.replace(/\b(SUM|AVERAGE|AVG|MAX|MIN|COUNT)\s*\(([^)]*)\)/gi, function (_, fn, args) {
+      var nums = parseArgNumbers(args, nextVisited);
+      var fnUpper = fn.toUpperCase();
+      if (fnUpper === 'COUNT') return String(nums.length);
+      if (nums.length === 0) return '0';
+      if (fnUpper === 'SUM') {
+        return String(nums.reduce(function (a, b) { return a + b; }, 0));
+      }
+      if (fnUpper === 'AVERAGE' || fnUpper === 'AVG') {
+        return String(nums.reduce(function (a, b) { return a + b; }, 0) / nums.length);
+      }
+      if (fnUpper === 'MAX') {
+        return String(Math.max.apply(null, nums));
+      }
+      if (fnUpper === 'MIN') {
+        return String(Math.min.apply(null, nums));
+      }
+      return '0';
+    });
+
+    // 替換儲存格參照
+    expr = expr.replace(/\b([A-E][1-6])\b/gi, function (_, r) {
+      var val = getNumericValue(r.toUpperCase(), nextVisited);
+      return '(' + val + ')';
+    });
+
+    // 僅允許安全數學字元
+    if (!/^[0-9+\-*/().\s]+$/.test(expr)) {
+      return '#ERROR!';
+    }
+    try {
+      var result = Function('"use strict"; return (' + expr + ');')();
+      if (typeof result === 'number' && isFinite(result)) {
+        return Math.round(result * 100) / 100;
+      }
+      return '#ERROR!';
+    } catch (e) {
+      return '#ERROR!';
+    }
+  }
+
+  function formatDisplayValue(val, isNum) {
+    if (val === '' || val === null || val === undefined) return '';
+    if (typeof val === 'number') {
+      return isNum ? val.toLocaleString('en-US') : String(val);
+    }
+    return String(val);
+  }
+
+  function renderExcel() {
+    var tbody = document.getElementById('excelBody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    for (var r = 1; r <= ROWS; r++) {
+      var tr = document.createElement('tr');
+      var rowTh = document.createElement('td');
+      rowTh.className = 'row-header';
+      rowTh.textContent = String(r);
+      tr.appendChild(rowTh);
+
+      for (var c = 0; c < COLS.length; c++) {
+        (function (ref) {
+          var cell = sheetData[ref];
+          var td = document.createElement('td');
+          td.setAttribute('data-ref', ref);
+          if (ref === selectedRef) td.classList.add('selected-cell');
+          if (cell.bold) td.classList.add('bold-cell');
+          if (cell.num) td.classList.add('num-cell');
+
+          var div = document.createElement('div');
+          div.className = 'cell-display';
+          var computed = evalCell(ref);
+          div.textContent = formatDisplayValue(computed, cell.num);
+          td.appendChild(div);
+
+          td.addEventListener('click', function () {
+            selectCell(ref);
+          });
+          td.addEventListener('dblclick', function () {
+            startInlineEdit(td, ref);
+          });
+
+          tr.appendChild(td);
+        })(COLS[c] + r);
+      }
+      tbody.appendChild(tr);
+    }
+    syncFormulaBar();
+  }
+
+  function syncFormulaBar() {
+    var refEl = document.getElementById('fxCellRef');
+    var inputEl = document.getElementById('fxFormulaInput');
+    var boldBtn = document.getElementById('fxBoldBtn');
+    var numBtn = document.getElementById('fxNumBtn');
+    var cell = sheetData[selectedRef] || { raw: '', bold: false, num: false };
+
+    if (refEl) refEl.textContent = selectedRef;
+    if (inputEl) inputEl.value = cell.raw;
+    if (boldBtn) boldBtn.classList.toggle('active', !!cell.bold);
+    if (numBtn) numBtn.classList.toggle('active', !!cell.num);
+  }
+
+  function selectCell(ref) {
+    selectedRef = ref;
+    renderExcel();
+  }
+
+  function startInlineEdit(td, ref) {
+    var cell = sheetData[ref];
+    td.innerHTML = '';
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'cell-inline-input';
+    input.value = cell.raw;
+    td.appendChild(input);
+    input.focus();
+    input.select();
+
+    var committed = false;
+    function commit() {
+      if (committed) return;
+      committed = true;
+      cell.raw = input.value;
+      renderExcel();
+    }
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        commit();
+      } else if (e.key === 'Escape') {
+        committed = true;
+        renderExcel();
+      }
+    });
+    input.addEventListener('blur', commit);
+  }
+
+  document.getElementById('fxFormulaInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      sheetData[selectedRef].raw = this.value;
+      renderExcel();
+    }
+  });
+
+  document.getElementById('fxBoldBtn').addEventListener('click', function () {
+    sheetData[selectedRef].bold = !sheetData[selectedRef].bold;
+    renderExcel();
+  });
+
+  document.getElementById('fxNumBtn').addEventListener('click', function () {
+    sheetData[selectedRef].num = !sheetData[selectedRef].num;
+    renderExcel();
+  });
+
+  document.getElementById('fxSumBtn').addEventListener('click', function () {
+    var m = /^([A-E])([2-6])$/.exec(selectedRef);
+    var formula = '=SUM(D2:D5)';
+    if (m && parseInt(m[2], 10) > 2) {
+      var col = m[1];
+      var prevRow = parseInt(m[2], 10) - 1;
+      formula = '=SUM(' + col + '2:' + col + prevRow + ')';
+    }
+    sheetData[selectedRef].raw = formula;
+    renderExcel();
+  });
+
+  initSheetData();
+  renderExcel();
+
+  function evaluateExcelTasks() {
+    var expectedSubtotals = { D2: 900, D3: 450, D4: 480, D5: 640 };
+    var subtotalOk = true;
+    for (var ref in expectedSubtotals) {
+      var raw = (sheetData[ref].raw || '').trim();
+      var val = evalCell(ref);
+      if (raw.charAt(0) !== '=' || val !== expectedSubtotals[ref]) {
+        subtotalOk = false;
+      }
+    }
+
+    var d6Raw = (sheetData.D6.raw || '').trim().toUpperCase();
+    var d6Val = evalCell('D6');
+    var sumOk = d6Raw.indexOf('=') === 0 && d6Raw.indexOf('SUM') !== -1 && d6Val === 2470;
+
+    var headerBoldOk = COLS.every(function (c) { return !!sheetData[c + '1'].bold; });
+    var totalBoldOk = !!sheetData.A6.bold && !!sheetData.D6.bold;
+    var formatOk = headerBoldOk && totalBoldOk;
+
+    return {
+      task1: subtotalOk,
+      task2: sumOk,
+      task3: formatOk,
+      d6Value: d6Val,
+      passedCount: (subtotalOk ? 1 : 0) + (sumOk ? 1 : 0) + (formatOk ? 1 : 0)
+    };
+  }
+
+  // ===== 離線提交與報告匯出 =====
+  var lastReportData = null;
+
+  document.getElementById('quizForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var candName = document.getElementById('candName').value.trim();
+    var candPhone = document.getElementById('candPhone').value.trim();
+    var candEmail = document.getElementById('candEmail').value.trim();
+    if (!candName || !candPhone || !candEmail) {
+      showToast('請填寫完整的候選人個人資料（姓名、電話、郵箱）');
+      return;
+    }
+
+    if (typingStates.zh) typingStates.zh.forceFinish();
+    if (typingStates.en) typingStates.en.forceFinish();
+
+    var wordEval = evaluateWordTasks();
+    var excelEval = evaluateExcelTasks();
+    var nowStr = new Date().toLocaleString('zh-HK', { hour12: false });
+
+    lastReportData = {
+      submittedAt: nowStr,
+      candidate: { name: candName, phone: candPhone, email: candEmail },
+      typingZh: typingStates.zh.summary,
+      typingEn: typingStates.en.summary,
+      word: wordEval,
+      excel: excelEval,
+      antiCheat: Object.assign({}, antiCheat)
+    };
+
+    document.getElementById('reportTimestamp').textContent = '生成時間：' + nowStr;
+    var grid = document.getElementById('reportGrid');
+    grid.innerHTML =
+      '<div class="report-card">' +
+        '<h3>候選人與監控摘要</h3>' +
+        '姓名：<strong>' + escapeHtml(candName) + '</strong><br>' +
+        '電話：' + escapeHtml(candPhone) + '<br>' +
+        '郵箱：' + escapeHtml(candEmail) + '<br>' +
+        '作弊監控：貼上/拖曳攔截 ' + (antiCheat.pasteAttempts + antiCheat.dropAttempts) + ' 次，切換視窗 ' + antiCheat.tabSwitches + ' 次' +
+      '</div>' +
+      '<div class="report-card">' +
+        '<h3>中英文打字成績</h3>' +
+        '中文：<strong>' + lastReportData.typingZh.speed + ' 字/分</strong>（準確率 ' + lastReportData.typingZh.accuracy + '%，用時 ' + formatMMSS(lastReportData.typingZh.elapsedSec) + '）<br>' +
+        '英文：<strong>' + lastReportData.typingEn.speed + ' WPM</strong>（準確率 ' + lastReportData.typingEn.accuracy + '%，用時 ' + formatMMSS(lastReportData.typingEn.elapsedSec) + '）' +
+      '</div>' +
+      '<div class="report-card">' +
+        '<h3>4.1 Word 排版考核 (' + wordEval.passedCount + '/3)</h3>' +
+        '1. 標題置中/加粗/20px：' + statusBadge(wordEval.task1) + '<br>' +
+        '2. 正文 1.5 倍行距：' + statusBadge(wordEval.task2) + '<br>' +
+        '3. 落款兩行靠右對齊：' + statusBadge(wordEval.task3) +
+      '</div>' +
+      '<div class="report-card">' +
+        '<h3>4.2 Excel 試算表考核 (' + excelEval.passedCount + '/3)</h3>' +
+        '1. D2:D5 乘法公式：' + statusBadge(excelEval.task1) + '<br>' +
+        '2. D6 SUM 總計 (2,470)：' + statusBadge(excelEval.task2) + '<br>' +
+        '3. 標題與總計加粗：' + statusBadge(excelEval.task3) +
+      '</div>';
+
+    var reportPanel = document.getElementById('finalReport');
+    reportPanel.classList.add('show');
+    reportPanel.scrollIntoView({ behavior: 'smooth' });
+    showToast('已生成離線成績報告，可下載保存或列印！');
+  });
+
+  function statusBadge(ok) {
+    return ok ? '<span class="status-pass">通過</span>' : '<span class="status-fail">未達標</span>';
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function triggerDownload(filename, content, mimeType) {
+    var blob = new Blob([content], { type: mimeType });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  document.getElementById('downloadJsonBtn').addEventListener('click', function () {
+    if (!lastReportData) return;
+    var safeName = lastReportData.candidate.name.replace(/[^\w\u4e00-\u9fa5-]/g, '_') || 'candidate';
+    triggerDownload('skill_test_' + safeName + '.json', JSON.stringify(lastReportData, null, 2), 'application/json;charset=utf-8');
+  });
+
+  document.getElementById('downloadHtmlBtn').addEventListener('click', function () {
+    if (!lastReportData) return;
+    var safeName = lastReportData.candidate.name.replace(/[^\w\u4e00-\u9fa5-]/g, '_') || 'candidate';
+    var htmlDoc = '<!DOCTYPE html><html lang="zh-HK"><head><meta charset="UTF-8"><title>測驗成績單 - ' +
+      escapeHtml(lastReportData.candidate.name) +
+      '</title><style>body{font-family:sans-serif;padding:24px;color:#1e293b;}h1{color:#1e40af;}pre{background:#f8fafc;padding:16px;border:1px solid #cbd5e1;border-radius:6px;}</style></head><body>' +
+      '<h1>初級文員電腦技能與文字輸入測試 — 成績單</h1>' +
+      document.getElementById('reportGrid').innerHTML +
+      '</body></html>';
+    triggerDownload('skill_report_' + safeName + '.html', htmlDoc, 'text/html;charset=utf-8');
+  });
+
+  document.getElementById('printReportBtn').addEventListener('click', function () {
+    window.print();
+  });
+})();
+</script>
+</body>
+</html>
