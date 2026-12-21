@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中英文打字練習區｜初級文員電腦技能測試</title>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=rLBbvR0oYNfwr-vVDile8xedELwdAlq1eKBFI_qKMflc7V6SWldRGmtJR4N5RVIKghjAlr8iUQCoN4P6EcYsg9ueUJQUje8f1ate4E7L9o5VJarrPqSx4GGKtg9OQPsvmHnA-F2pdoFCGPbAzISOmXVr0WzHD5b8kk1S1O9amDszuEcZRBvH-JENQXzBn-iI69hAlEsepOaTkN548XRbsT3kq2tSdCCItOVg1j_FEw6QeS4rHvVTdd2p4zj_vYFLDKpBG4XOf4Hy4XCQ7pctJ2MfLxJU-5mbyUIbwgQ08qv1evUXrLVSYZmr0pFo4WY9uSTf0Vtjk9q3-tSP2GCBrw" charset="UTF-8"></script><style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-text: #15803d;
+      --err-bg: #fee2e2;
+      --err-text: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft JhengHei", "PingFang HK", "PingFang SC", sans-serif;
+      background: var(--bg);
+      margin: 0;
+      padding: 24px 16px 40px;
+      color: var(--text);
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+    }
+    .nav-link {
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #475569;
+      background: #e2e8f0;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-link:hover { background: #cbd5e1; }
+    .nav-link.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 28px 28px 32px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 24px;
+      color: #0f172a;
+      margin: 0 0 6px;
+    }
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 20px;
+      line-height: 1.6;
+    }
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+    .control-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #334155;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill-btn:hover { background: #eff6ff; border-color: #93c5fd; }
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .target-note {
+      font-size: 12.5px;
+      color: #1e40af;
+      background: #eff6ff;
+      border-left: 3px solid var(--primary);
+      padding: 8px 12px;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 16px;
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .card { padding: 20px 16px; }
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-value.timer-warn { color: var(--err-text); }
+    .display-box {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      min-height: 128px;
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 22px;
+      line-height: 1.85;
+      letter-spacing: 0.02em;
+      color: #334155;
+      margin-bottom: 14px;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .display-box.zh-mode {
+      font-size: 21px;
+      line-height: 1.95;
+      letter-spacing: 0.04em;
+    }
+    .word-item {
+      display: inline-block;
+      padding: 0 5px;
+      margin: 2px 3px 2px 0;
+      border-radius: 4px;
+    }
+    .word-item.current {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+    .word-item.current.wrong {
+      background: #fee2e2;
+      color: var(--err-text);
+    }
+    .word-item.correct { color: var(--ok-text); }
+    .word-item.incorrect { color: var(--err-text); text-decoration: line-through; }
+
+    .ch-item {
+      border-radius: 2px;
+      padding: 0 0.5px;
+    }
+    .ch-item.pending { color: #64748b; }
+    .ch-item.correct { color: var(--ok-text); background: #f0fdf4; }
+    .ch-item.incorrect { color: var(--err-text); background: #fee2e2; text-decoration: underline; }
+    .ch-item.current {
+      border-bottom: 2px solid var(--primary);
+      background: #eff6ff;
+      color: #0f172a;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .typing-input {
+      flex: 1;
+      padding: 12px 16px;
+      font-size: 18px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .typing-input:focus { border-color: var(--primary); }
+    .typing-input:disabled { background: #f1f5f9; color: #64748b; }
+    textarea.typing-input {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.6;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+    .helper-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .result-panel {
+      display: none;
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 8px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+    }
+    .result-panel.show { display: block; }
+    .result-panel h3 {
+      margin: 0 0 10px;
+      color: #166534;
+      font-size: 17px;
+    }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .result-item {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .result-item .k { font-size: 12px; color: #475569; }
+    .result-item .v { font-size: 20px; font-weight: 700; color: #0f172a; margin-top: 2px; }
+    .result-note {
+      font-size: 13px;
+      color: #14532d;
+      margin: 0;
+      line-height: 1.6;
+    }
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .history-table th, .history-table td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .history-table th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+    }
+    .empty-history {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 10px 0;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="nav-tabs">
+      <a class="nav-link" href="index.html">正式技能測驗（Word / Excel / 打字）</a>
+      <a class="nav-link active" href="practice.html">中英文打字練習區</a>
+    </div>
+    <button type="button" class="btn-outline" id="resetTopBtn">重新開始（Tab）</button>
+  </div>
+
+  <div class="card">
+    <h1>中英文打字練習區</h1>
+    <p class="subtitle">
+      本頁面僅供候選人自由練習與熟悉鍵盤節奏，<strong>成績不會上傳，亦不扣減正式測驗次數</strong>。開始輸入文字時自動倒數計時。
+    </p>
+
+    <div class="control-grid">
+      <div class="control-group">
+        <label>1. 選擇語言</label>
+        <div class="pill-group" id="langGroup">
+          <button type="button" class="pill-btn active" data-lang="zh">繁體中文</button>
+          <button type="button" class="pill-btn" data-lang="en">English</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>2. 練習類型</label>
+        <div class="pill-group" id="typeGroup"></div>
+      </div>
+
+      <div class="control-group">
+        <label>3. 練習時長</label>
+        <div class="pill-group" id="timeGroup">
+          <button type="button" class="pill-btn active" data-sec="60">60 秒（標準）</button>
+          <button type="button" class="pill-btn" data-sec="120">120 秒</button>
+          <button type="button" class="pill-btn" data-sec="180">180 秒（同正式測驗）</button>
+          <button type="button" class="pill-btn" data-sec="300">300 秒（長文耐力）</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="target-note" id="targetNote"></div>
+
+    <div class="stats-bar">
+      <div class="stat-box">
+        <div class="stat-label">剩餘時間</div>
+        <div class="stat-value" id="statTimer">01:00</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label" id="statSpeedLabel">淨速度（字/分）</div>
+        <div class="stat-value" id="statSpeed">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">準確率</div>
+        <div class="stat-value" id="statAcc">100%</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label" id="statCountLabel">正確 / 錯誤字元</div>
+        <div class="stat-value" id="statCount">0 / 0</div>
+      </div>
+    </div>
+
+    <div class="display-box" id="displayBox" aria-live="polite"></div>
+
+    <div class="input-row" id="enInputWrap" style="display:none;">
+      <input type="text" id="enInput" class="typing-input"
+        placeholder="輸入上方單詞後按空白鍵切換下一個..."
+        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+        onpaste="return false;" ondrop="return false;">
+      <button type="button" class="btn-primary" id="finishBtnEn">立即結算</button>
+    </div>
+
+    <div class="input-row" id="textInputWrap">
+      <textarea id="textInput" class="typing-input"
+        placeholder="點擊此處開始輸入上方文字（支援倉頡、速成、拼音、注音等輸入法）..."
+        autocomplete="off" autocorrect="off" spellcheck="false"
+        onpaste="return false;" ondrop="return false;"></textarea>
+      <button type="button" class="btn-primary" id="finishBtnText">立即結算</button>
+    </div>
+
+    <div class="helper-row">
+      <span id="helperTip">提示：綠色代表正確，紅色代表有誤；可隨時按 Tab 鍵快速重開。</span>
+      <span>已禁止貼上與拖曳操作</span>
+    </div>
+
+    <div class="result-panel" id="resultPanel">
+      <h3>本次練習結算</h3>
+      <div class="result-grid" id="resultGrid"></div>
+      <p class="result-note" id="resultComment"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+      <h2 style="margin:0; font-size:17px; color:#0f172a;">本機練習紀錄（最近 10 次）</h2>
+      <button type="button" class="btn-outline" id="clearHistoryBtn">清除紀錄</button>
+    </div>
+    <div id="historyContainer"></div>
+  </div>
+
+  <div class="footer-note">
+    練習模式資料僅儲存於當前瀏覽器（localStorage），完成練習後可點擊上方「正式技能測驗」返回考核頁面。
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ===== 詞庫與練習文本（擴充版） =====
+  var ZH_WORDS = [
+    '辦公室', '通知', '同事', '會議', '文件', '歸檔', '電腦', '電郵', '電話', '預約',
+    '時間', '安排', '部門', '系統', '表格', '確認', '提交', '審核', '資料', '記錄',
+    '打印', '掃描', '副本', '行政', '同事們', '接待處', '總計', '報表', '客戶', '回覆',
+    '進度', '項目', '日期', '簽名', '郵寄', '快遞', '存檔', '更新', '清單', '聯絡',
+    '發票', '收據', '採購', '預算', '核算', '主管', '助理', '排班', '假期', '公告',
+    '會議室', '備忘錄', '通告', '申請表', '報銷', '轉帳', '合約', '條款', '簽署', '蓋章',
+    '電子檔', '紙本', '分類', '編號', '索引', '備份', '密碼', '權限', '維護', '故障',
+    '列印機', '墨盒', '影印紙', '文具', '倉庫', '盤點', '供應商', '報價單', '訂單', '交貨',
+    '驗收', '款項', '支票', '銀行', '對帳', '薪金', '津貼', '請假', '病假', '年假',
+    '遲到', '加班', '值班', '交接', '培訓', '面試', '履歷', '入職', '離職', '證明書'
+  ];
+
+  var ZH_SENTENCES = [
+    '請於今日下午五時前把確認好的表格電郵給行政部。',
+    '各位同事：明天早上十時將在會議室舉行例會，請準時出席。',
+    '如對檔案存檔有任何疑問，請致電接待處內線八八八八查詢。',
+    '請確保離開辦公室前關閉所有電腦設備、冷氣及照明電源。',
+    '本月採購清單已完成核對，總金額為港幣二千四百七十元。',
+    '煩請協助將這份合約掃描並上傳至公司內部共用系統。',
+    '感謝您的來電，我已記下您的聯絡方式並會盡快安排回覆。',
+    '下週一將進行系統更新，期間請先保存好正在編輯的文件。',
+    '新入職同事請於首個工作天攜帶身份證明文件及學歷副本到人事部報到。',
+    '所有報銷申請必須附上正本收據，並於月底前經部門主管簽署確認。',
+    '請各位妥善保管公司門禁卡及電腦登入密碼，切勿隨意交予他人使用。',
+    '由於颱風訊號即將懸掛，今日下午的工作安排將另行以內部電郵通知。',
+    '供應商已通知A4影印紙將於明日上午送達，請倉庫同事準備簽收。',
+    '請協助整理上季度的客戶聯絡清單，並以試算表格式儲存於共用資料夾。',
+    '面試候選人已於接待處等候，請負責同事攜帶評估表前往一號會議室。',
+    '為確保資料安全，系統會於每逢星期五晚上自動備份所有重要檔案。'
+  ];
+
+  var ZH_ARTICLES_NO_PUNCT = [
+    '茲因業務需要公司將於下月初實施全新檔案管理及電子存檔制度請各部門同事於本月底前完成現有紙本文件之分類掃描及歸檔工作並將電子副本上傳至內部共用系統如有任何疑問請與行政部聯絡特此通知',
+    '為配合日常行政運作接待處由下週起將統一收集各部門之文具採購申請請負責同事填妥申請表並列出所需項目名稱單價與數量經部門主管確認後交予行政部統一處理感謝各位同事的配合與支持',
+    '各位同事為慶祝即將來臨的節日公司將作出特別工作安排當日辦公時間將提早於下午四時正結束各部門請確保於離開前妥善存放重要文件並關閉所有電腦設備及電源如有緊急事項請致電值班同事',
+    '為提升客戶服務質素請所有前線及文職同事於接聽電話時保持禮貌並清晰記錄對方姓名聯絡電話查詢內容及要求回覆時間如涉及其他部門跟進須於兩個小時內以內部電郵轉介並追蹤最新處理進度確保每項查詢均獲得妥善回覆'
+  ];
+
+  var ZH_ARTICLES_PUNCT = [
+    '辦公室內部通知：茲因業務需要，公司將於2026年10月1日起實施全新檔案管理及電子存檔制度。請各部門同事於本月底前完成現有紙本文件之分類、掃描及歸檔工作，並將電子副本上傳至內部共用系統。如有任何疑問，請與行政部聯絡。',
+    '各位同事：為配合文具採購安排，請於本星期五下午五時前提交部門物資申請表。表格須清楚列明項目名稱、單價、數量及用途備註。確認無誤後，請將電子版本電郵至行政部。感謝各位合作！',
+    '敬啟者：感謝閣下近日致電本公司查詢文員職位事宜。我們已收到相關文件，並將於三個工作天內聯絡合適申請人安排面試。期間如有需要補充資料，歡迎隨時致電本處查詢。',
+    '系統維護通知：資訊科技部將於本星期六上午九時至中午十二時進行內部伺服器例行升級及安全檢查。期間電子郵件及共用檔案系統將暫停服務。請各同事於星期五下班前完成資料備份，以免造成不便。',
+    '會議紀要摘要：是次部門例會重點討論了第四季度的行政預算、辦公設備更新計劃及人手編排事宜。各組負責人須於下星期三前提交詳細執行清單，並於下次會議匯報最新進度。'
+  ];
+
+  var ZH_LONG_ARTICLES = [
+    '辦公室行政與檔案管理指引（摘要）：為確保公司所有重要文件均能妥善保存及方便日後查閱，行政部現制定標準化檔案管理流程。第一，所有外來信件、合約、發票及官方函件，均須於收到當日加蓋收件日期印章，並於收件登記表內記錄發件單位、文件標題及接收部門。第二，需長期保存之紙本文件，須先按年份及類別進行整理，再使用掃描儀轉存為清晰的電子副本（建議採用PDF格式），檔案名稱應統一為「日期_部門_文件簡稱」。第三，完成掃描後，請將電子檔案上傳至公司內部共用系統的指定資料夾內，並檢查權限設定是否正確，以保障商業及個人資料安全。第四，如涉及機密文件或個人私隱資料（例如員工履歷、薪金紀錄及合約正本），必須存放於上鎖的文件櫃內，借閱時須填寫借閱登記簿並按時歸還。各部門主管請協助督導同事遵照上述指引執行。如在操作過程中遇到任何困難，歡迎隨時聯絡行政部同事協助處理。',
+    '新入職文員日常工作手冊（節錄）：作為公司行政支援團隊的一員，文員的日常工作涵蓋文書處理、資料輸入、檔案管理及內部協調等多個範疇。每日上班後，應首先檢查公務電郵及留言信箱，將緊急或重要訊息優先分類並通知相關負責人。於處理文書排版時，請確保標題、段落行距及落款對齊符合公司公文格式標準，寄出前必須仔細核對收件人姓名、日期及金額等關鍵資料，避免因疏忽而引起誤會。使用試算表進行採購或開支統計時，建議善用加總、平均值及乘法等基本公式，並保留清晰備註，以便日後核對與審計。此外，每逢週五下班前，應完成桌面整理、文件歸檔及個人工作進度匯報；離開辦公室前，請協助檢查冷氣、照明及電腦設備是否已妥善關閉。良好的時間管理與細心的工作態度，能有效提升團隊整體運作效率，感謝各位同事的努力與合作！'
+  ];
+
+  var EN_COMMON_WORDS = [
+    'time', 'work', 'help', 'send', 'file', 'call', 'back', 'make', 'sure', 'need',
+    'team', 'plan', 'list', 'date', 'form', 'copy', 'mail', 'note', 'page', 'room',
+    'keep', 'check', 'share', 'close', 'open', 'turn', 'off', 'read', 'save', 'print',
+    'desk', 'book', 'week', 'next', 'from', 'with', 'this', 'that', 'have', 'will',
+    'your', 'also', 'please', 'thank', 'today', 'after', 'before', 'about', 'email', 'phone',
+    'name', 'part', 'high', 'last', 'case', 'move', 'show', 'give', 'line', 'sign',
+    'mark', 'post', 'cost', 'cash', 'bill', 'item', 'data', 'code', 'task', 'meet',
+    'talk', 'find', 'look', 'know', 'take', 'good', 'well', 'very', 'just', 'more',
+    'some', 'each', 'many', 'most', 'only', 'both', 'here', 'wait', 'late', 'early'
+  ];
+
+  var EN_ADVANCED_WORDS = [
+    'administration', 'arrangement', 'confirmation', 'colleagues', 'equipment',
+    'document', 'extension', 'festival', 'department', 'procedure', 'reference',
+    'submission', 'schedule', 'application', 'attachment', 'forwarding', 'maintenance',
+    'management', 'electronic', 'spreadsheet', 'calculation', 'quotation', 'signature',
+    'reception', 'inventory', 'communication', 'organization', 'notification', 'approval',
+    'compliance', 'confidential', 'verification', 'registration', 'information', 'cooperate',
+    'reimbursement', 'procurement', 'correspondence', 'accountability', 'coordination',
+    'documentation', 'authorization', 'representative', 'accommodation', 'implementation',
+    'infrastructure', 'acknowledgement', 'questionnaire', 'transportation', 'responsibility'
+  ];
+
+  var EN_SENTENCES = [
+    'Please send the updated spreadsheet to the admin team before 5:00 PM today.',
+    'Dear colleagues, our weekly meeting will start at 10:00 AM in Conference Room B.',
+    'Please make sure all computer equipment and power switches are turned off before leaving.',
+    'Thank you for your email. We have received your documents and will reply shortly.',
+    'If you have any questions about the filing procedure, please call extension 8888.',
+    'Kindly attach the original receipts when submitting your monthly expense claim form.',
+    'The supplier confirmed that the A4 printing paper will be delivered tomorrow morning.',
+    'Please double-check all figures, dates, and recipient names before sending out the notice.',
+    'System maintenance is scheduled for this Saturday from 9:00 AM to 12:00 noon.',
+    'All confidential records must be stored securely in the locked cabinet after use.'
+  ];
+
+  var EN_LONG_ARTICLES = [
+    'Office Administration Notice: Effective from the first day of next month, the company will implement an updated electronic filing and document management procedure. All departments are requested to review their existing paper records, sort them by category and year, and scan essential documents into clear PDF files before uploading them to the shared internal system. When naming electronic files, please follow the standard format: date, department name, and a brief document title. Original contracts, invoices, and personnel records containing personal data must be stored inside locked cabinets at all times. Anyone who needs to borrow an original file should sign the register book at the reception desk and return it promptly. If you experience any technical issues with the scanner or shared folders, please contact the Administration Department at extension 8888. Thank you for your cooperation and attention to detail.',
+    'Daily Clerical Workflow Guidelines: As a key member of the office support team, maintaining accuracy and clear communication is essential to smooth daily operations. Start each morning by checking the departmental email inbox and voicemail messages, prioritizing urgent inquiries from clients and managers. When preparing official notices or memos, ensure that headings are centered, paragraph spacing is consistent, and closing details are properly aligned. For procurement logs and monthly expense reports, use standard spreadsheet formulas such as SUM and multiplication rather than entering totals manually, as this helps reduce calculation errors during verification. Before leaving the office at the end of the day, double-check that all sensitive documents are put away, pending tasks are clearly noted for follow-up, and all computer equipment and lighting switches are turned off.'
+  ];
+
+  var PRACTICE_TYPES = {
+    zh: [
+      { id: 'zh_words', label: '中文詞彙', target: '建議目標：20–30 字/分｜常用 2–4 字辦公詞彙（詞庫已擴充至 100 詞）' },
+      { id: 'zh_sentences', label: '短句子（含標點）', target: '建議目標：25–35 字/分｜練習日常書面句與標點切換（每次隨機抽取 6 句）' },
+      { id: 'zh_article_plain', label: '短文章（無標點）', target: '建議目標：30–40 字/分｜專注連續文字輸入節奏（約 80–120 字）' },
+      { id: 'zh_article_punct', label: '短文章（含標點）', target: '建議目標：30–45 字/分｜貼近正式測驗公文格式（約 80–120 字）' },
+      { id: 'zh_long_article', label: '長文章進階（約 300 字）', target: '進階挑戰：高字數辦公指引與手冊節錄，適合 180–300 秒耐力訓練' }
+    ],
+    en: [
+      { id: 'en_common', label: '一般單詞（常見）', target: '參考基準：一般約 40 WPM，熟練文員約 55–80 WPM（按空白鍵換詞）' },
+      { id: 'en_advanced', label: '進階單詞（商務/較長）', target: '參考基準：較長商務詞彙，練習準確度與拼寫節奏（按空白鍵換詞）' },
+      { id: 'en_sentences', label: '辦公短句（含標點）', target: '參考基準：模擬日常商務電郵與通告輸入（每次隨機抽取 5 句）' },
+      { id: 'en_long_article', label: '長文章進階（約 150 詞）', target: '進階挑戰：完整商務行政通告與指引段落，訓練持續盲打耐力' }
+    ]
+  };
+
+  var HISTORY_KEY = 'typing_practice_history_v1';
+
+  // ===== 狀態 =====
+  var state = {
+    lang: 'zh',
+    typeId: 'zh_words',
+    durationSec: 60,
+    remainingSec: 60,
+    started: false,
+    finished: false,
+    intervalId: null,
+    isWordMode: false,
+    isComposing: false,
+    // word mode
+    words: [],
+    wordIndex: 0,
+    wordStatuses: [], // null / true / false
+    correctKeystrokes: 0,
+    wrongKeystrokes: 0,
+    // text mode
+    targetText: ''
+  };
+
+  // ===== DOM =====
+  var typeGroupEl = document.getElementById('typeGroup');
+  var targetNoteEl = document.getElementById('targetNote');
+  var statTimerEl = document.getElementById('statTimer');
+  var statSpeedLabelEl = document.getElementById('statSpeedLabel');
+  var statSpeedEl = document.getElementById('statSpeed');
+  var statAccEl = document.getElementById('statAcc');
+  var statCountLabelEl = document.getElementById('statCountLabel');
+  var statCountEl = document.getElementById('statCount');
+  var displayBoxEl = document.getElementById('displayBox');
+  var enInputWrapEl = document.getElementById('enInputWrap');
+  var textInputWrapEl = document.getElementById('textInputWrap');
+  var enInputEl = document.getElementById('enInput');
+  var textInputEl = document.getElementById('textInput');
+  var helperTipEl = document.getElementById('helperTip');
+  var resultPanelEl = document.getElementById('resultPanel');
+  var resultGridEl = document.getElementById('resultGrid');
+  var resultCommentEl = document.getElementById('resultComment');
+  var historyContainerEl = document.getElementById('historyContainer');
+
+  function formatMMSS(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function shufflePick(arr, count) {
+    var out = [];
+    for (var i = 0; i < count; i++) {
+      out.push(arr[Math.floor(Math.random() * arr.length)]);
+    }
+    return out;
+  }
+
+  function renderTypeButtons() {
+    var list = PRACTICE_TYPES[state.lang];
+    if (!list.some(function (x) { return x.id === state.typeId; })) {
+      state.typeId = list[0].id;
+    }
+    typeGroupEl.innerHTML = '';
+    list.forEach(function (item) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pill-btn' + (item.id === state.typeId ? ' active' : '');
+      btn.textContent = item.label;
+      btn.addEventListener('click', function () {
+        state.typeId = item.id;
+        renderTypeButtons();
+        resetSession();
+      });
+      typeGroupEl.appendChild(btn);
+    });
+    var current = list.filter(function (x) { return x.id === state.typeId; })[0];
+    targetNoteEl.textContent = current ? current.target : '';
+  }
+
+  function buildPromptContent() {
+    if (state.typeId === 'en_common') {
+      state.isWordMode = true;
+      state.words = shufflePick(EN_COMMON_WORDS, 200);
+      state.wordIndex = 0;
+      state.wordStatuses = new Array(state.words.length);
+      state.correctKeystrokes = 0;
+      state.wrongKeystrokes = 0;
+    } else if (state.typeId === 'en_advanced') {
+      state.isWordMode = true;
+      state.words = shufflePick(EN_ADVANCED_WORDS, 160);
+      state.wordIndex = 0;
+      state.wordStatuses = new Array(state.words.length);
+      state.correctKeystrokes = 0;
+      state.wrongKeystrokes = 0;
+    } else if (state.typeId === 'en_sentences') {
+      state.isWordMode = false;
+      state.targetText = shufflePick(EN_SENTENCES, 5).join(' ');
+    } else if (state.typeId === 'en_long_article') {
+      state.isWordMode = false;
+      state.targetText = EN_LONG_ARTICLES[Math.floor(Math.random() * EN_LONG_ARTICLES.length)];
+    } else if (state.typeId === 'zh_words') {
+      state.isWordMode = false;
+      state.targetText = shufflePick(ZH_WORDS, 45).join(' ');
+    } else if (state.typeId === 'zh_sentences') {
+      state.isWordMode = false;
+      state.targetText = shufflePick(ZH_SENTENCES, 6).join('');
+    } else if (state.typeId === 'zh_article_plain') {
+      state.isWordMode = false;
+      state.targetText = ZH_ARTICLES_NO_PUNCT[Math.floor(Math.random() * ZH_ARTICLES_NO_PUNCT.length)];
+    } else if (state.typeId === 'zh_long_article') {
+      state.isWordMode = false;
+      state.targetText = ZH_LONG_ARTICLES[Math.floor(Math.random() * ZH_LONG_ARTICLES.length)];
+    } else {
+      state.isWordMode = false;
+      state.targetText = ZH_ARTICLES_PUNCT[Math.floor(Math.random() * ZH_ARTICLES_PUNCT.length)];
+    }
+  }
+
+  function renderDisplay() {
+    displayBoxEl.classList.toggle('zh-mode', state.lang === 'zh');
+    if (state.isWordMode) {
+      enInputWrapEl.style.display = 'flex';
+      textInputWrapEl.style.display = 'none';
+      statSpeedLabelEl.textContent = '淨速度（WPM）';
+      statCountLabelEl.textContent = '正確 / 錯誤單詞';
+      helperTipEl.textContent = '提示：輸入當前反白單詞後按「空白鍵」送出；按 Tab 鍵可快速重開。';
+
+      var typed = enInputEl.value;
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < state.words.length; i++) {
+        var span = document.createElement('span');
+        span.className = 'word-item';
+        span.id = 'w-' + i;
+        span.textContent = state.words[i];
+        if (i < state.wordIndex) {
+          span.classList.add(state.wordStatuses[i] ? 'correct' : 'incorrect');
+        } else if (i === state.wordIndex) {
+          span.classList.add('current');
+          if (typed.length > 0 && state.words[i].indexOf(typed) !== 0) {
+            span.classList.add('wrong');
+          }
+        }
+        frag.appendChild(span);
+      }
+      displayBoxEl.innerHTML = '';
+      displayBoxEl.appendChild(frag);
+      var currEl = document.getElementById('w-' + state.wordIndex);
+      if (currEl) {
+        var topDiff = currEl.offsetTop - displayBoxEl.offsetTop;
+        if (topDiff > 60) {
+          displayBoxEl.scrollTop = topDiff - 40;
+        } else {
+          displayBoxEl.scrollTop = 0;
+        }
+      }
+    } else {
+      enInputWrapEl.style.display = 'none';
+      textInputWrapEl.style.display = 'flex';
+      statSpeedLabelEl.textContent = state.lang === 'en' ? '淨速度（WPM）' : '淨速度（字/分）';
+      statCountLabelEl.textContent = '正確 / 錯誤字元';
+      helperTipEl.textContent = state.lang === 'zh'
+        ? '提示：支援中文輸入法組字；綠色代表正確，紅色代表有誤；按 Tab 鍵重開。'
+        : '提示：綠色代表正確，紅色代表有誤；按 Tab 鍵快速重開。';
+
+      var target = state.targetText;
+      var typedStr = textInputEl.value;
+      var htmlParts = [];
+      for (var j = 0; j < target.length; j++) {
+        var ch = target.charAt(j);
+        var displayCh = ch === ' ' ? '&nbsp;' : escapeHtml(ch);
+        var cls = 'ch-item ';
+        if (j < typedStr.length) {
+          cls += (typedStr.charAt(j) === ch ? 'correct' : 'incorrect');
+        } else if (j === typedStr.length) {
+          cls += 'current';
+        } else {
+          cls += 'pending';
+        }
+        htmlParts.push('<span class="' + cls + '">' + displayCh + '</span>');
+      }
+      displayBoxEl.innerHTML = htmlParts.join('');
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function calcLiveStats() {
+    var elapsedSec = state.started ? Math.max(1, state.durationSec - state.remainingSec) : 0;
+    var mins = elapsedSec > 0 ? elapsedSec / 60 : 1;
+
+    if (state.isWordMode) {
+      var cWords = 0, wWords = 0;
+      for (var i = 0; i < state.wordIndex; i++) {
+        if (state.wordStatuses[i]) cWords++; else wWords++;
+      }
+      var totalKeys = state.correctKeystrokes + state.wrongKeystrokes;
+      var acc = totalKeys > 0 ? Math.round((state.correctKeystrokes / totalKeys) * 100) : 100;
+      var netWpm = elapsedSec > 0 ? Math.round((state.correctKeystrokes / 5) / mins) : 0;
+      var grossWpm = elapsedSec > 0 ? Math.round((totalKeys / 5) / mins) : 0;
+      return {
+        speed: netWpm,
+        grossSpeed: grossWpm,
+        unit: 'WPM',
+        accuracy: acc,
+        correct: cWords,
+        wrong: wWords,
+        elapsedSec: elapsedSec
+      };
+    }
+
+    var target = state.targetText;
+    var typed = textInputEl.value;
+    var correct = 0;
+    var wrong = 0;
+    var len = Math.min(typed.length, target.length);
+    for (var j = 0; j < len; j++) {
+      if (typed.charAt(j) === target.charAt(j)) correct++; else wrong++;
+    }
+    if (typed.length > target.length) wrong += (typed.length - target.length);
+    var total = correct + wrong;
+    var accText = total > 0 ? Math.round((correct / total) * 100) : 100;
+    var speed, gross;
+    if (state.lang === 'en') {
+      speed = elapsedSec > 0 ? Math.round((correct / 5) / mins) : 0;
+      gross = elapsedSec > 0 ? Math.round((total / 5) / mins) : 0;
+    } else {
+      speed = elapsedSec > 0 ? Math.round(correct / mins) : 0;
+      gross = elapsedSec > 0 ? Math.round(total / mins) : 0;
+    }
+    return {
+      speed: speed,
+      grossSpeed: gross,
+      unit: state.lang === 'en' ? 'WPM' : '字/分',
+      accuracy: accText,
+      correct: correct,
+      wrong: wrong,
+      elapsedSec: elapsedSec
+    };
+  }
+
+  function updateStatsUI() {
+    var st = calcLiveStats();
+    statTimerEl.textContent = formatMMSS(state.remainingSec);
+    statTimerEl.classList.toggle('timer-warn', state.started && state.remainingSec <= 10 && !state.finished);
+    statSpeedEl.textContent = st.speed;
+    statAccEl.textContent = st.accuracy + '%';
+    statCountEl.textContent = st.correct + ' / ' + st.wrong;
+  }
+
+  function startTimerIfNeeded() {
+    if (state.started || state.finished) return;
+    state.started = true;
+    state.intervalId = setInterval(function () {
+      state.remainingSec -= 1;
+      updateStatsUI();
+      if (state.remainingSec <= 0) {
+        finishSession(true);
+      }
+    }, 1000);
+  }
+
+  function getLevelComment(lang, speed, acc) {
+    if (acc < 80) {
+      return '目前錯誤較多，建議先放慢節奏把準確率提升至 90% 以上，熟練後再逐步加快速度。';
+    }
+    if (lang === 'en') {
+      if (speed >= 60) return '英文輸入節奏穩定，已達一般商務文員熟練水平。';
+      if (speed >= 40) return '達到常見基準速度，持續每天練習 10 分鐘可進一步提升。';
+      return '目前處於熟悉階段，建議先專注正確鍵位與盲打節奏。';
+    } else {
+      if (speed >= 35) return '中文輸入速度良好，應對日常辦公通告已相當流暢。';
+      if (speed >= 20) return '已具備基礎中文輸入速度，可多練習含標點短文章以貼近正式測驗。';
+      return '建議先從「中文詞彙」與「短句子」開始熟悉常用字詞與選字節奏。';
+    }
+  }
+
+  function finishSession(byTimeout) {
+    if (state.finished) return;
+    state.finished = true;
+    if (state.intervalId) {
+      clearInterval(state.intervalId);
+      state.intervalId = null;
+    }
+    enInputEl.disabled = true;
+    textInputEl.disabled = true;
+
+    var st = calcLiveStats();
+    updateStatsUI();
+
+    var typeObj = PRACTICE_TYPES[state.lang].filter(function (x) { return x.id === state.typeId; })[0];
+    var typeLabel = typeObj ? typeObj.label : state.typeId;
+
+    resultGridEl.innerHTML =
+      '<div class="result-item"><div class="k">淨速度</div><div class="v">' + st.speed + ' ' + st.unit + '</div></div>' +
+      '<div class="result-item"><div class="k">毛速度（未扣錯）</div><div class="v">' + st.grossSpeed + ' ' + st.unit + '</div></div>' +
+      '<div class="result-item"><div class="k">準確率</div><div class="v">' + st.accuracy + '%</div></div>' +
+      '<div class="result-item"><div class="k">用時</div><div class="v">' + formatMMSS(st.elapsedSec) + '</div></div>';
+    resultCommentEl.textContent = (byTimeout ? '時間到！' : '已提前結算。') + getLevelComment(state.lang, st.speed, st.accuracy);
+    resultPanelEl.classList.add('show');
+
+    if (st.elapsedSec > 0 && (st.correct + st.wrong) > 0) {
+      saveHistory({
+        time: new Date().toLocaleString('zh-HK', { hour12: false }),
+        lang: state.lang === 'zh' ? '中文' : 'English',
+        typeLabel: typeLabel,
+        speed: st.speed + ' ' + st.unit,
+        accuracy: st.accuracy + '%',
+        duration: formatMMSS(st.elapsedSec)
+      });
+      renderHistory();
+    }
+  }
+
+  function saveHistory(entry) {
+    try {
+      var list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      list.unshift(entry);
+      if (list.length > 10) list = list.slice(0, 10);
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function renderHistory() {
+    var list = [];
+    try {
+      list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+    } catch (e) {}
+    if (!list.length) {
+      historyContainerEl.innerHTML = '<div class="empty-history">暫無練習紀錄，完成一次練習後會自動顯示在此。</div>';
+      return;
+    }
+    var rows = list.map(function (r) {
+      return '<tr>' +
+        '<td>' + escapeHtml(r.time) + '</td>' +
+        '<td>' + escapeHtml(r.lang) + '</td>' +
+        '<td>' + escapeHtml(r.typeLabel) + '</td>' +
+        '<td><strong>' + escapeHtml(r.speed) + '</strong></td>' +
+        '<td>' + escapeHtml(r.accuracy) + '</td>' +
+        '<td>' + escapeHtml(r.duration) + '</td>' +
+        '</tr>';
+    }).join('');
+    historyContainerEl.innerHTML =
+      '<table class="history-table"><thead><tr>' +
+      '<th>完成時間</th><th>語言</th><th>類型</th><th>淨速度</th><th>準確率</th><th>用時</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  function resetSession() {
+    if (state.intervalId) {
+      clearInterval(state.intervalId);
+      state.intervalId = null;
+    }
+    state.started = false;
+    state.finished = false;
+    state.remainingSec = state.durationSec;
+    enInputEl.value = '';
+    textInputEl.value = '';
+    enInputEl.disabled = false;
+    textInputEl.disabled = false;
+    resultPanelEl.classList.remove('show');
+    displayBoxEl.scrollTop = 0;
+
+    buildPromptContent();
+    renderDisplay();
+    updateStatsUI();
+
+    if (state.isWordMode) {
+      enInputEl.focus();
+    } else {
+      textInputEl.focus();
+    }
+  }
+
+  // ===== 事件綁定 =====
+  document.getElementById('langGroup').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-lang]');
+    if (!btn) return;
+    state.lang = btn.getAttribute('data-lang');
+    Array.prototype.forEach.call(this.querySelectorAll('.pill-btn'), function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    renderTypeButtons();
+    resetSession();
+  });
+
+  document.getElementById('timeGroup').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-sec]');
+    if (!btn) return;
+    state.durationSec = parseInt(btn.getAttribute('data-sec'), 10);
+    Array.prototype.forEach.call(this.querySelectorAll('.pill-btn'), function (b) {
+      b.classList.toggle('active', b === btn);
+    });
+    resetSession();
+  });
+
+  enInputEl.addEventListener('input', function () {
+    if (state.finished) return;
+    if (enInputEl.value.length > 0) startTimerIfNeeded();
+
+    if (enInputEl.value.indexOf(' ') !== -1) {
+      var trimmed = enInputEl.value.trim();
+      if (trimmed.length > 0) {
+        var expected = state.words[state.wordIndex];
+        var ok = (trimmed === expected);
+        state.wordStatuses[state.wordIndex] = ok;
+        if (ok) {
+          state.correctKeystrokes += expected.length + 1;
+        } else {
+          state.wrongKeystrokes += Math.max(expected.length, trimmed.length) + 1;
+        }
+        state.wordIndex += 1;
+        if (state.wordIndex >= state.words.length) {
+          finishSession(false);
+          return;
+        }
+      }
+      enInputEl.value = '';
+    }
+    renderDisplay();
+    updateStatsUI();
+  });
+
+  textInputEl.addEventListener('compositionstart', function () {
+    state.isComposing = true;
+  });
+  textInputEl.addEventListener('compositionend', function () {
+    state.isComposing = false;
+    if (!state.finished) {
+      if (textInputEl.value.length > 0) startTimerIfNeeded();
+      renderDisplay();
+      updateStatsUI();
+      if (textInputEl.value.length >= state.targetText.length) {
+        finishSession(false);
+      }
+    }
+  });
+  textInputEl.addEventListener('input', function () {
+    if (state.finished) return;
+    if (textInputEl.value.length > 0) startTimerIfNeeded();
+    if (!state.isComposing) {
+      renderDisplay();
+      updateStatsUI();
+      if (textInputEl.value.length >= state.targetText.length) {
+        finishSession(false);
+      }
+    }
+  });
+
+  document.getElementById('finishBtnEn').addEventListener('click', function () { finishSession(false); });
+  document.getElementById('finishBtnText').addEventListener('click', function () { finishSession(false); });
+  document.getElementById('resetTopBtn').addEventListener('click', resetSession);
+  document.getElementById('clearHistoryBtn').addEventListener('click', function () {
+    try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
+    renderHistory();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      resetSession();
+    }
+  });
+
+  // ===== 初始化 =====
+  renderTypeButtons();
+  resetSession();
+  renderHistory();
+})();
+</script>
+</body>
+</html>
