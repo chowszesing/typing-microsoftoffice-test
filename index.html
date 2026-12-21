@@ -498,9 +498,9 @@
       <div class="sub-title">4.1 [Microsoft Word] 公文段落與格式排版實作</div>
       <div class="task-guide">
         <strong>操作要求（請在下方 A4 紙張中點擊或反白選取對應段落，再按工具欄按鈕排版）：</strong><br>
-        1. 將標題「<strong>內部通知</strong>」設為：<strong>置中對齊</strong>、<strong>加粗（B）</strong>、字號調整為 <strong>20px</strong>。<br>
-        2. 將正文段落「茲因業務需要……」調整為 <strong>1.5 倍行距</strong>。<br>
-        3. 將最後兩行落款「<strong>行政部 啟</strong>」及「<strong>2026年9月15日</strong>」設為 <strong>靠右對齊</strong>。
+1. 將標題「<strong>內部通知</strong>」設為：<strong>置中對齊</strong>、<strong>加粗（B）</strong>、字號調整為 <strong>20px</strong>。<br>
+2. 將正文段落「茲因業務需要……」調整為 <strong>1.5 倍行距</strong>。<br>
+3. 將最後兩行落款「<strong>行政部 啟</strong>」及「<strong>2026年9月15日</strong>」設為 <strong>靠右對齊</strong>。
       </div>
 
       <div class="word-toolbar">
@@ -538,9 +538,9 @@
       <div class="sub-title">4.2 [Microsoft Excel] 試算表公式與格式實作</div>
       <div class="task-guide">
         <strong>操作要求（點擊儲存格可直接雙擊輸入，或於上方 fx 公式欄輸入公式後按 Enter）：</strong><br>
-        1. 在 <strong>D2</strong> 至 <strong>D5</strong> 儲存格使用乘法公式（例如 <code>=B2*C2</code>）計算各項目的小計金額。<br>
-        2. 在 <strong>D6</strong> 儲存格使用加總公式（例如 <code>=SUM(D2:D5)</code>）計算總採購金額。<br>
-        3. 將標題列（<strong>A1:E1</strong>）及總計列（<strong>A6</strong>、<strong>D6</strong>）設為 <strong>加粗（B）</strong>，並為金額欄位保持靠右對齊。
+1. 在 <strong>D2</strong> 至 <strong>D5</strong> 儲存格使用乘法公式（例如 <code>=B2*C2</code>）計算各項目的小計金額。<br>
+2. 在 <strong>D6</strong> 儲存格使用加總公式（例如 <code>=SUM(D2:D5)</code>）計算總採購金額。<br>
+3. 將標題列（<strong>A1:E1</strong>）及總計列（<strong>A6</strong>、<strong>D6</strong>）設為 <strong>加粗（B）</strong>，並為金額欄位保持靠右對齊。
       </div>
 
       <div id="excel-wrapper">
@@ -664,16 +664,18 @@
     var t = typed.replace(/\r?\n/g, '').trim();
     if (!t.length) return { accuracy: 0, correct: 0, targetLen: s.length, typedLen: 0 };
 
-    // LCS / DP 簡易字元比對，避免漏打一個字導致後面全錯
-    var m = s.length;
+    // 只拿已輸入長度對應的原文前綴來比對，避免未打完被扣分
+    var targetPrefix = s.slice(0, Math.min(t.length, s.length));
+    var m = targetPrefix.length;
     var n = t.length;
+
     var prev = new Array(n + 1);
     var curr = new Array(n + 1);
     for (var j = 0; j <= n; j++) prev[j] = j;
 
     for (var i = 1; i <= m; i++) {
       curr[0] = i;
-      var sc = s.charAt(i - 1);
+      var sc = targetPrefix.charAt(i - 1);
       for (var k = 1; k <= n; k++) {
         if (sc === t.charAt(k - 1)) {
           curr[k] = prev[k - 1];
@@ -687,24 +689,13 @@
     }
 
     var dist = prev[n];
-    var compareLen = Math.max(t.length, 1);
-    var matched = Math.max(0, t.length - dist);
-    // 若輸入長度遠少於原文，準確率按已輸入字元對照編輯距離比例計算
-    var ratio = Math.max(0, Math.min(100, Math.round(((compareLen - Math.min(dist, compareLen)) / compareLen) * 100)));
-    if (dist <= m - t.length && t.length < m) {
-      // 只是還沒打完，計算已打部分與前綴的相似度
-      var prefix = s.slice(0, t.length);
-      var pCorrect = 0;
-      for (var idx = 0; idx < t.length; idx++) {
-        if (t.charAt(idx) === prefix.charAt(idx)) pCorrect++;
-      }
-      ratio = Math.max(ratio, Math.round((pCorrect / t.length) * 100));
-    }
+    var baseLen = Math.max(m, n, 1);
+    var accuracy = Math.max(0, Math.min(100, Math.round(((baseLen - dist) / baseLen) * 100)));
 
     return {
-      accuracy: ratio,
-      correct: matched,
-      targetLen: m,
+      accuracy: accuracy,
+      correct: Math.max(0, baseLen - dist),
+      targetLen: s.length,
       typedLen: n
     };
   }
