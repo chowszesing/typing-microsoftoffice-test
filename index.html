@@ -412,6 +412,116 @@
     }
     .toast-msg.show { display: block; }
 
+    .attempt-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+    }
+    .mode-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 8px 0 10px;
+    }
+    .mode-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .mode-option input[type="radio"] {
+      width: auto;
+      margin: 0;
+    }
+    .mode-option.selected {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1e40af;
+    }
+    .mode-option.disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background: #f1f5f9;
+    }
+    .attempt-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: #475569;
+    }
+    .attempt-status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .attempt-status-pill.warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .attempt-status-pill.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .btn-check-attempts {
+      width: auto;
+      padding: 6px 12px;
+      background: #ffffff;
+      border: 1px solid #2563eb;
+      color: #1e40af;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-check-attempts:hover { background: #eff6ff; }
+    .section-timer-hint {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    .archive-status {
+      margin: 12px 0 16px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+    }
+    .archive-status.ok {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+    .archive-status.warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .archive-status.err {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+
     @media print {
       body { background: #ffffff; padding: 0; }
       .container { box-shadow: none; padding: 0; }
@@ -443,6 +553,24 @@
       <div class="form-group">
         <label for="candEmail">電子郵箱 *</label>
         <input type="email" id="candEmail" required placeholder="例：candidate@example.com">
+      </div>
+
+      <div class="attempt-box">
+        <label style="margin-bottom: 4px;">本次測驗模式 *（以「姓名 + 手機號碼 + 電子郵箱」辨識身份）</label>
+        <div class="mode-options" id="modeOptions">
+          <label class="mode-option selected" id="modePracticeLabel">
+            <input type="radio" name="testMode" value="practice" id="modePractice" checked>
+            練習模式（練手，每人最多 1 次）
+          </label>
+          <label class="mode-option" id="modeFormalLabel">
+            <input type="radio" name="testMode" value="formal" id="modeFormal">
+            正式測驗（計入正式紀錄，每人最多 3 次）
+          </label>
+        </div>
+        <div class="attempt-meta">
+          <span class="attempt-status-pill" id="attemptStatusText">請先填寫姓名、電話及郵箱以查詢剩餘次數</span>
+          <button type="button" class="btn-check-attempts" id="checkAttemptsBtn">查詢剩餘次數</button>
+        </div>
       </div>
     </div>
 
@@ -496,6 +624,7 @@
 
       <!-- 4.1 Word 實操 -->
       <div class="sub-title">4.1 [Microsoft Word] 公文段落與格式排版實作</div>
+      <div class="section-timer-hint" id="wordTimerHint">本部分耗時：00:00（首次操作時開始計時）</div>
       <div class="task-guide">
         <strong>操作要求（請在下方 A4 紙張中點擊或反白選取對應段落，再按工具欄按鈕排版）：</strong><br>
 1. 將標題「<strong>內部通知</strong>」設為：<strong>置中對齊</strong>、<strong>加粗（B）</strong>、字號調整為 <strong>20px</strong>。<br>
@@ -536,6 +665,7 @@
 
       <!-- 4.2 Excel 實操 -->
       <div class="sub-title">4.2 [Microsoft Excel] 試算表公式與格式實作</div>
+      <div class="section-timer-hint" id="excelTimerHint">本部分耗時：00:00（首次操作時開始計時）</div>
       <div class="task-guide">
         <strong>操作要求（點擊儲存格可直接雙擊輸入，或於上方 fx 公式欄輸入公式後按 Enter）：</strong><br>
 1. 在 <strong>D2</strong> 至 <strong>D5</strong> 儲存格使用乘法公式（例如 <code>=B2*C2</code>）計算各項目的小計金額。<br>
@@ -569,7 +699,7 @@
       </div>
     </div>
 
-    <button type="submit" class="btn" id="submitBtn">提交測驗並生成離線成績報告</button>
+    <button type="submit" class="btn" id="submitBtn">提交測驗並記錄成績（含各部分耗時）</button>
   </form>
 
   <!-- 離線成績報告面板 -->
@@ -579,6 +709,7 @@
       <span class="monitor-pill" id="reportTimestamp"></span>
     </div>
     <div class="report-grid" id="reportGrid"></div>
+    <div class="archive-status" id="archiveStatus"></div>
     <div class="report-actions">
       <button type="button" class="btn-secondary" id="downloadHtmlBtn">下載成績單 (.html)</button>
       <button type="button" class="btn-secondary" id="downloadJsonBtn">匯出完整數據 (.json)</button>
@@ -759,7 +890,8 @@
         targetLen: stats.targetLen,
         accuracy: stats.accuracy,
         speed: speedVal,
-        unit: unitLabel
+        unit: unitLabel,
+        typedText: inputEl.value
       };
 
       resultEl.innerHTML =
@@ -1251,6 +1383,309 @@
     };
   }
 
+  // ===== 各部分耗時追蹤模組 =====
+  var sectionTracker = {
+    pageLoadedAt: Date.now(),
+    activeSection: null,
+    activeSince: null,
+    elapsedMs: {
+      info: 0,
+      zh: 0,
+      en: 0,
+      word: 0,
+      excel: 0
+    },
+    startedAt: {
+      info: null,
+      zh: null,
+      en: null,
+      word: null,
+      excel: null
+    }
+  };
+
+  function switchActiveSection(sec) {
+    var now = Date.now();
+    if (sectionTracker.activeSection === sec) return;
+    if (sectionTracker.activeSection && sectionTracker.activeSince !== null) {
+      sectionTracker.elapsedMs[sectionTracker.activeSection] += (now - sectionTracker.activeSince);
+    }
+    sectionTracker.activeSection = sec;
+    sectionTracker.activeSince = now;
+    if (sec && !sectionTracker.startedAt[sec]) {
+      sectionTracker.startedAt[sec] = new Date(now).toLocaleString('zh-HK', { hour12: false });
+    }
+  }
+
+  function flushActiveSectionTime() {
+    var now = Date.now();
+    if (sectionTracker.activeSection && sectionTracker.activeSince !== null) {
+      sectionTracker.elapsedMs[sectionTracker.activeSection] += (now - sectionTracker.activeSince);
+      sectionTracker.activeSince = now;
+    }
+  }
+
+  function getSectionSeconds(sec) {
+    var ms = sectionTracker.elapsedMs[sec] || 0;
+    if (sectionTracker.activeSection === sec && sectionTracker.activeSince !== null) {
+      ms += (Date.now() - sectionTracker.activeSince);
+    }
+    return Math.round(ms / 1000);
+  }
+
+  // 綁定各區塊互動事件
+  ['candName', 'candPhone', 'candEmail'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('focus', function () { switchActiveSection('info'); });
+      el.addEventListener('input', function () { switchActiveSection('info'); });
+    }
+  });
+  var zhEl = document.getElementById('zhInput');
+  if (zhEl) {
+    zhEl.addEventListener('focus', function () { switchActiveSection('zh'); });
+    zhEl.addEventListener('input', function () { switchActiveSection('zh'); });
+  }
+  var enEl = document.getElementById('enInput');
+  if (enEl) {
+    enEl.addEventListener('focus', function () { switchActiveSection('en'); });
+    enEl.addEventListener('input', function () { switchActiveSection('en'); });
+  }
+  if (wordEditor) {
+    wordEditor.addEventListener('focus', function () { switchActiveSection('word'); });
+    wordEditor.addEventListener('mousedown', function () { switchActiveSection('word'); });
+    wordEditor.addEventListener('input', function () { switchActiveSection('word'); });
+  }
+  var wordToolbar = document.querySelector('.word-toolbar');
+  if (wordToolbar) {
+    wordToolbar.addEventListener('mousedown', function () { switchActiveSection('word'); });
+  }
+  var excelWrapper = document.getElementById('excel-wrapper');
+  if (excelWrapper) {
+    excelWrapper.addEventListener('mousedown', function () { switchActiveSection('excel'); });
+    excelWrapper.addEventListener('focusin', function () { switchActiveSection('excel'); });
+  }
+
+  // 每秒更新 Word / Excel 耗時提示
+  setInterval(function () {
+    var wordHint = document.getElementById('wordTimerHint');
+    var excelHint = document.getElementById('excelTimerHint');
+    if (wordHint && sectionTracker.startedAt.word) {
+      wordHint.textContent = '本部分耗時：' + formatMMSS(getSectionSeconds('word'));
+    }
+    if (excelHint && sectionTracker.startedAt.excel) {
+      excelHint.textContent = '本部分耗時：' + formatMMSS(getSectionSeconds('excel'));
+    }
+  }, 1000);
+
+  // ===== 身份辨識與作答次數控管（練習 1 次 / 正式 3 次）=====
+  var ATTEMPT_LIMITS = {
+    practice: 1,
+    formal: 3
+  };
+  var STORAGE_KEY = 'typing_office_test_attempts_v1';
+
+  function buildIdentityKey(name, phone, email) {
+    var n = (name || '').trim().toLowerCase().replace(/\s+/g, '');
+    var p = (phone || '').replace(/[^\d]/g, '');
+    var e = (email || '').trim().toLowerCase();
+    return n + '|' + p + '|' + e;
+  }
+
+  function readLocalAttempts() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (err) {
+      return {};
+    }
+  }
+
+  function writeLocalAttempts(map) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    } catch (err) {
+      // ignore storage errors
+    }
+  }
+
+  function getAttemptCountsLocal(identityKey) {
+    var map = readLocalAttempts();
+    var rec = map[identityKey] || { practice: 0, formal: 0, records: [] };
+    return {
+      practice: Number(rec.practice || 0),
+      formal: Number(rec.formal || 0),
+      source: 'local'
+    };
+  }
+
+  function saveAttemptLocal(identityKey, mode, summaryMeta) {
+    var map = readLocalAttempts();
+    if (!map[identityKey]) {
+      map[identityKey] = { practice: 0, formal: 0, records: [] };
+    }
+    map[identityKey][mode] = Number(map[identityKey][mode] || 0) + 1;
+    map[identityKey].records.push(summaryMeta);
+    writeLocalAttempts(map);
+  }
+
+  function fetchAttemptCounts(identityKey) {
+    var localCounts = getAttemptCountsLocal(identityKey);
+    if (!ARCHIVE_CONFIG.enabled || !ARCHIVE_CONFIG.endpoint) {
+      return Promise.resolve(localCounts);
+    }
+    var baseUrl = ARCHIVE_CONFIG.endpoint.replace(/\/$/, '');
+    return fetch(baseUrl + '/attempts?key=' + encodeURIComponent(identityKey), {
+      method: 'GET'
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (remote) {
+        // 取遠端與本機較大值，防止單邊清空紀錄
+        return {
+          practice: Math.max(localCounts.practice, Number(remote.practice || 0)),
+          formal: Math.max(localCounts.formal, Number(remote.formal || 0)),
+          source: 'remote+local'
+        };
+      })
+      .catch(function () {
+        return localCounts;
+      });
+  }
+
+  function getSelectedMode() {
+    var checked = document.querySelector('input[name="testMode"]:checked');
+    return checked ? checked.value : 'practice';
+  }
+
+  function refreshModeOptionStyles(counts) {
+    var pLabel = document.getElementById('modePracticeLabel');
+    var fLabel = document.getElementById('modeFormalLabel');
+    var pRadio = document.getElementById('modePractice');
+    var fRadio = document.getElementById('modeFormal');
+    if (!pLabel || !fLabel || !pRadio || !fRadio) return;
+
+    var pRemain = counts ? Math.max(0, ATTEMPT_LIMITS.practice - counts.practice) : ATTEMPT_LIMITS.practice;
+    var fRemain = counts ? Math.max(0, ATTEMPT_LIMITS.formal - counts.formal) : ATTEMPT_LIMITS.formal;
+
+    pRadio.disabled = (pRemain <= 0);
+    fRadio.disabled = (fRemain <= 0);
+    pLabel.classList.toggle('disabled', pRemain <= 0);
+    fLabel.classList.toggle('disabled', fRemain <= 0);
+
+    if (pRadio.checked && pRadio.disabled && !fRadio.disabled) {
+      fRadio.checked = true;
+    } else if (fRadio.checked && fRadio.disabled && !pRadio.disabled) {
+      pRadio.checked = true;
+    }
+
+    pLabel.classList.toggle('selected', pRadio.checked);
+    fLabel.classList.toggle('selected', fRadio.checked);
+  }
+
+  function updateAttemptStatusUI(showToastMsg) {
+    var candName = document.getElementById('candName').value.trim();
+    var candPhone = document.getElementById('candPhone').value.trim();
+    var candEmail = document.getElementById('candEmail').value.trim();
+    var statusEl = document.getElementById('attemptStatusText');
+    if (!statusEl) return Promise.resolve(null);
+
+    if (!candName || !candPhone || !candEmail) {
+      statusEl.className = 'attempt-status-pill';
+      statusEl.textContent = '請先填寫姓名、電話及郵箱以查詢剩餘次數';
+      if (showToastMsg) showToast('請先填寫完整的姓名、聯絡電話與電子郵箱');
+      return Promise.resolve(null);
+    }
+
+    var identityKey = buildIdentityKey(candName, candPhone, candEmail);
+    statusEl.className = 'attempt-status-pill';
+    statusEl.textContent = '正在查詢作答次數...';
+
+    return fetchAttemptCounts(identityKey).then(function (counts) {
+      var pRemain = Math.max(0, ATTEMPT_LIMITS.practice - counts.practice);
+      var fRemain = Math.max(0, ATTEMPT_LIMITS.formal - counts.formal);
+      refreshModeOptionStyles(counts);
+
+      if (pRemain === 0 && fRemain === 0) {
+        statusEl.className = 'attempt-status-pill warn';
+        statusEl.textContent = '已用盡所有次數（練習 0/1 ｜ 正式 0/3）';
+      } else {
+        statusEl.className = 'attempt-status-pill ok';
+        var srcHint = counts.source === 'remote+local' ? '雲端同步' : '本機紀錄';
+        statusEl.textContent = '剩餘次數：練習 ' + pRemain + '/1 ｜ 正式 ' + fRemain + '/3（' + srcHint + '）';
+      }
+      if (showToastMsg) showToast('已更新剩餘作答次數');
+      return { identityKey: identityKey, counts: counts, pRemain: pRemain, fRemain: fRemain };
+    });
+  }
+
+  document.getElementById('checkAttemptsBtn').addEventListener('click', function () {
+    updateAttemptStatusUI(true);
+  });
+  ['modePractice', 'modeFormal'].forEach(function (id) {
+    var radio = document.getElementById(id);
+    if (radio) {
+      radio.addEventListener('change', function () {
+        document.getElementById('modePracticeLabel').classList.toggle('selected', document.getElementById('modePractice').checked);
+        document.getElementById('modeFormalLabel').classList.toggle('selected', document.getElementById('modeFormal').checked);
+      });
+    }
+  });
+  ['candName', 'candPhone', 'candEmail'].forEach(function (id) {
+    var input = document.getElementById(id);
+    if (input) {
+      input.addEventListener('blur', function () {
+        var n = document.getElementById('candName').value.trim();
+        var p = document.getElementById('candPhone').value.trim();
+        var e = document.getElementById('candEmail').value.trim();
+        if (n && p && e) updateAttemptStatusUI(false);
+      });
+    }
+  });
+
+  // ===== GitHub 私有倉庫自動備份設定 =====
+  // 注意：基於個人資料安全，切勿將 GitHub Token 直接寫入前端 HTML。
+  // 請填寫下方 Cloudflare Worker 轉發網址（由 Worker 使用密鑰將 JSON 寫入私有倉庫）。
+  var ARCHIVE_CONFIG = {
+    enabled: true,
+    endpoint: '' // 例：'https://typing-archive.your-name.workers.dev'
+  };
+
+  function setArchiveStatus(type, msg) {
+    var el = document.getElementById('archiveStatus');
+    if (!el) return;
+    el.className = 'archive-status' + (type ? ' ' + type : '');
+    el.textContent = msg;
+  }
+
+  function archiveRecordToGitHub(payload) {
+    if (!ARCHIVE_CONFIG.enabled || !ARCHIVE_CONFIG.endpoint) {
+      setArchiveStatus('warn', '雲端備份：尚未設定 GitHub 轉發端點，本次結果僅保留於本機（可點擊下方按鈕下載 .json 或 .html）。');
+      return;
+    }
+    setArchiveStatus('', '雲端備份：正在將測驗紀錄寫入 GitHub 存檔...');
+    fetch(ARCHIVE_CONFIG.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) {
+        if (!res.ok) {
+          throw new Error('HTTP ' + res.status);
+        }
+        return res.json().catch(function () { return {}; });
+      })
+      .then(function (data) {
+        var fileInfo = data && data.path ? '（' + data.path + '）' : '';
+        setArchiveStatus('ok', '雲端備份：已成功保存副本至 GitHub 私有倉庫' + fileInfo + '。');
+      })
+      .catch(function (err) {
+        setArchiveStatus('err', '雲端備份失敗（' + err.message + '），請先點擊下方按鈕下載 .json 檔案手動保存。');
+      });
+  }
+
   // ===== 離線提交與報告匯出 =====
   var lastReportData = null;
 
@@ -1265,55 +1700,117 @@
       return;
     }
 
-    if (typingStates.zh) typingStates.zh.forceFinish();
-    if (typingStates.en) typingStates.en.forceFinish();
+    var selectedMode = getSelectedMode();
+    var identityKey = buildIdentityKey(candName, candPhone, candEmail);
+    var submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
 
-    var wordEval = evaluateWordTasks();
-    var excelEval = evaluateExcelTasks();
-    var nowStr = new Date().toLocaleString('zh-HK', { hour12: false });
+    fetchAttemptCounts(identityKey).then(function (counts) {
+      var used = selectedMode === 'formal' ? counts.formal : counts.practice;
+      var limit = ATTEMPT_LIMITS[selectedMode];
+      if (used >= limit) {
+        submitBtn.disabled = false;
+        refreshModeOptionStyles(counts);
+        var modeLabel = selectedMode === 'formal' ? '正式測驗' : '練習模式';
+        showToast('你已完成全部 ' + limit + ' 次' + modeLabel + '，無法重複提交。');
+        return;
+      }
 
-    lastReportData = {
-      submittedAt: nowStr,
-      candidate: { name: candName, phone: candPhone, email: candEmail },
-      typingZh: typingStates.zh.summary,
-      typingEn: typingStates.en.summary,
-      word: wordEval,
-      excel: excelEval,
-      antiCheat: Object.assign({}, antiCheat)
-    };
+      flushActiveSectionTime();
+      if (typingStates.zh) typingStates.zh.forceFinish();
+      if (typingStates.en) typingStates.en.forceFinish();
 
-    document.getElementById('reportTimestamp').textContent = '生成時間：' + nowStr;
-    var grid = document.getElementById('reportGrid');
-    grid.innerHTML =
-      '<div class="report-card">' +
-        '<h3>候選人與監控摘要</h3>' +
-        '姓名：<strong>' + escapeHtml(candName) + '</strong><br>' +
-        '電話：' + escapeHtml(candPhone) + '<br>' +
-        '郵箱：' + escapeHtml(candEmail) + '<br>' +
-        '作弊監控：貼上/拖曳攔截 ' + (antiCheat.pasteAttempts + antiCheat.dropAttempts) + ' 次，切換視窗 ' + antiCheat.tabSwitches + ' 次' +
-      '</div>' +
-      '<div class="report-card">' +
-        '<h3>中英文打字成績</h3>' +
-        '中文：<strong>' + lastReportData.typingZh.speed + ' 字/分</strong>（準確率 ' + lastReportData.typingZh.accuracy + '%，用時 ' + formatMMSS(lastReportData.typingZh.elapsedSec) + '）<br>' +
-        '英文：<strong>' + lastReportData.typingEn.speed + ' WPM</strong>（準確率 ' + lastReportData.typingEn.accuracy + '%，用時 ' + formatMMSS(lastReportData.typingEn.elapsedSec) + '）' +
-      '</div>' +
-      '<div class="report-card">' +
-        '<h3>4.1 Word 排版考核 (' + wordEval.passedCount + '/3)</h3>' +
-        '1. 標題置中/加粗/20px：' + statusBadge(wordEval.task1) + '<br>' +
-        '2. 正文 1.5 倍行距：' + statusBadge(wordEval.task2) + '<br>' +
-        '3. 落款兩行靠右對齊：' + statusBadge(wordEval.task3) +
-      '</div>' +
-      '<div class="report-card">' +
-        '<h3>4.2 Excel 試算表考核 (' + excelEval.passedCount + '/3)</h3>' +
-        '1. D2:D5 乘法公式：' + statusBadge(excelEval.task1) + '<br>' +
-        '2. D6 SUM 總計 (2,470)：' + statusBadge(excelEval.task2) + '<br>' +
-        '3. 標題與總計加粗：' + statusBadge(excelEval.task3) +
-      '</div>';
+      var wordEval = evaluateWordTasks();
+      var excelEval = evaluateExcelTasks();
+      var nowStr = new Date().toLocaleString('zh-HK', { hour12: false });
+      var attemptNumber = used + 1;
+      var totalElapsedSec = Math.max(1, Math.round((Date.now() - sectionTracker.pageLoadedAt) / 1000));
 
-    var reportPanel = document.getElementById('finalReport');
-    reportPanel.classList.add('show');
-    reportPanel.scrollIntoView({ behavior: 'smooth' });
-    showToast('已生成離線成績報告，可下載保存或列印！');
+      var sectionDurationsSec = {
+        info: getSectionSeconds('info'),
+        zhTyping: typingStates.zh.summary.elapsedSec,
+        zhActive: getSectionSeconds('zh'),
+        enTyping: typingStates.en.summary.elapsedSec,
+        enActive: getSectionSeconds('en'),
+        word: getSectionSeconds('word'),
+        excel: getSectionSeconds('excel'),
+        total: totalElapsedSec
+      };
+
+      lastReportData = {
+        submittedAt: nowStr,
+        identityKey: identityKey,
+        attempt: {
+          mode: selectedMode,
+          modeLabel: selectedMode === 'formal' ? '正式測驗' : '練習模式（練手）',
+          attemptNumber: attemptNumber,
+          maxAllowed: limit
+        },
+        candidate: { name: candName, phone: candPhone, email: candEmail },
+        typingZh: typingStates.zh.summary,
+        typingEn: typingStates.en.summary,
+        word: wordEval,
+        excel: excelEval,
+        sectionDurationsSec: sectionDurationsSec,
+        antiCheat: Object.assign({}, antiCheat)
+      };
+
+      // 先寫入本機紀錄
+      saveAttemptLocal(identityKey, selectedMode, {
+        submittedAt: nowStr,
+        attemptNumber: attemptNumber,
+        zhSpeed: lastReportData.typingZh.speed,
+        enSpeed: lastReportData.typingEn.speed
+      });
+      updateAttemptStatusUI(false);
+
+      document.getElementById('reportTimestamp').textContent = '生成時間：' + nowStr;
+      var grid = document.getElementById('reportGrid');
+      grid.innerHTML =
+        '<div class="report-card">' +
+          '<h3>候選人與作答紀錄</h3>' +
+          '姓名：<strong>' + escapeHtml(candName) + '</strong><br>' +
+          '電話：' + escapeHtml(candPhone) + '<br>' +
+          '郵箱：' + escapeHtml(candEmail) + '<br>' +
+          '測驗模式：<strong>' + escapeHtml(lastReportData.attempt.modeLabel) + '（第 ' + attemptNumber + ' / ' + limit + ' 次）</strong><br>' +
+          '作弊監控：貼上/拖曳攔截 ' + (antiCheat.pasteAttempts + antiCheat.dropAttempts) + ' 次，切換視窗 ' + antiCheat.tabSwitches + ' 次' +
+        '</div>' +
+        '<div class="report-card">' +
+          '<h3>中英文打字成績</h3>' +
+          '中文：<strong>' + lastReportData.typingZh.speed + ' 字/分</strong>（準確率 ' + lastReportData.typingZh.accuracy + '%，用時 ' + formatMMSS(lastReportData.typingZh.elapsedSec) + '）<br>' +
+          '英文：<strong>' + lastReportData.typingEn.speed + ' WPM</strong>（準確率 ' + lastReportData.typingEn.accuracy + '%，用時 ' + formatMMSS(lastReportData.typingEn.elapsedSec) + '）' +
+        '</div>' +
+        '<div class="report-card">' +
+          '<h3>4.1 Word 排版考核 (' + wordEval.passedCount + '/3)</h3>' +
+          '1. 標題置中/加粗/20px：' + statusBadge(wordEval.task1) + '<br>' +
+          '2. 正文 1.5 倍行距：' + statusBadge(wordEval.task2) + '<br>' +
+          '3. 落款兩行靠右對齊：' + statusBadge(wordEval.task3) + '<br>' +
+          '本部分耗時：<strong>' + formatMMSS(sectionDurationsSec.word) + '</strong>' +
+        '</div>' +
+        '<div class="report-card">' +
+          '<h3>4.2 Excel 試算表考核 (' + excelEval.passedCount + '/3)</h3>' +
+          '1. D2:D5 乘法公式：' + statusBadge(excelEval.task1) + '<br>' +
+          '2. D6 SUM 總計 (2,470)：' + statusBadge(excelEval.task2) + '<br>' +
+          '3. 標題與總計加粗：' + statusBadge(excelEval.task3) + '<br>' +
+          '本部分耗時：<strong>' + formatMMSS(sectionDurationsSec.excel) + '</strong>' +
+        '</div>' +
+        '<div class="report-card" style="grid-column: 1 / -1;">' +
+          '<h3>各部分耗時統計</h3>' +
+          '個人資料填寫：<strong>' + formatMMSS(sectionDurationsSec.info) + '</strong> ｜ ' +
+          '中文打字：<strong>' + formatMMSS(sectionDurationsSec.zhTyping) + '</strong> ｜ ' +
+          '英文打字：<strong>' + formatMMSS(sectionDurationsSec.enTyping) + '</strong> ｜ ' +
+          'Word 排版：<strong>' + formatMMSS(sectionDurationsSec.word) + '</strong> ｜ ' +
+          'Excel 試算表：<strong>' + formatMMSS(sectionDurationsSec.excel) + '</strong> ｜ ' +
+          '總耗時：<strong>' + formatMMSS(sectionDurationsSec.total) + '</strong>' +
+        '</div>';
+
+      var reportPanel = document.getElementById('finalReport');
+      reportPanel.classList.add('show');
+      reportPanel.scrollIntoView({ behavior: 'smooth' });
+      submitBtn.disabled = false;
+      showToast('已生成成績報告（' + lastReportData.attempt.modeLabel + ' 第 ' + attemptNumber + '/' + limit + ' 次）！');
+      archiveRecordToGitHub(lastReportData);
+    });
   });
 
   function statusBadge(ok) {
