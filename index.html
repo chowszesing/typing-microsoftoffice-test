@@ -854,24 +854,39 @@
     var resultEl = document.getElementById(cfg.resultId);
     var limitSec = 180;
 
+    // 每個打字測驗（中文／英文）各自擁有獨立 state、startedAtMs 與 intervalId。
+    // setupTypingTest 每次呼叫都建立新物件，兩個測驗不共用計時器：
+    // 開始／完成其中一個，不會開始、停止或重設另一個。
     var state = {
+      key: cfg.key,
       started: false,
       finished: false,
       remaining: limitSec,
       elapsed: 0,
+      startedAtMs: null,
+      finishedAtMs: null,
       intervalId: null,
       summary: null
     };
     typingStates[cfg.key] = state;
 
+    function ownElapsedSec(nowMs) {
+      if (!state.started || state.startedAtMs === null) return 0;
+      var endMs = state.finishedAtMs !== null ? state.finishedAtMs : (nowMs || Date.now());
+      return Math.min(limitSec, Math.max(1, Math.round((endMs - state.startedAtMs) / 1000)));
+    }
+
     function finishTest(autoByTimeout) {
       if (state.finished) return;
       state.finished = true;
+      state.finishedAtMs = Date.now();
+      // 只清除本測驗自己的 interval，不影響另一個測驗。
       if (state.intervalId) {
         clearInterval(state.intervalId);
         state.intervalId = null;
       }
-      var elapsedSec = state.started ? Math.max(1, limitSec - state.remaining) : 0;
+      var elapsedSec = ownElapsedSec(state.finishedAtMs);
+      state.remaining = Math.max(0, limitSec - elapsedSec);
       state.elapsed = elapsedSec;
       inputEl.readOnly = true;
       finishBtn.disabled = true;
@@ -914,22 +929,32 @@
     function startTimer() {
       if (state.started || state.finished) return;
       state.started = true;
+      state.startedAtMs = Date.now();
+      // interval 只更新本測驗自己的 timerEl／remaining，
+      // 並以自己的 startedAtMs 計算，另一個測驗完全不受影響。
       state.intervalId = setInterval(function () {
-        state.remaining -= 1;
-        timerEl.textContent = '剩餘時間：' + formatMMSS(Math.max(0, state.remaining));
+        var elapsedSec = ownElapsedSec(Date.now());
+        state.elapsed = elapsedSec;
+        state.remaining = Math.max(0, limitSec - elapsedSec);
+        timerEl.textContent = '剩餘時間：' + formatMMSS(state.remaining);
         if (state.remaining <= 0) {
           finishTest(true);
         }
-      }, 1000);
+      }, 250);
     }
 
-    inputEl.addEventListener('input', function () {
+    // 只在本測驗自己的輸入框真正輸入內容時才開始計時；
+    // 點擊／聚焦、或在另一個測驗輸入，都不會啟動本計時器。
+    inputEl.addEventListener('input', function (event) {
+      if (event.target !== inputEl) return;
+      if (!inputEl.value) return;
       if (!state.started && !state.finished) {
         startTimer();
       }
     });
 
-    finishBtn.addEventListener('click', function () {
+    finishBtn.addEventListener('click', function (event) {
+      if (event.currentTarget !== finishBtn) return;
       finishTest(false);
     });
 
