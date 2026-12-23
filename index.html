@@ -1540,25 +1540,9 @@
     if (!ARCHIVE_CONFIG.enabled || !ARCHIVE_CONFIG.endpoint) {
       return Promise.resolve(localCounts);
     }
-    var baseUrl = ARCHIVE_CONFIG.endpoint.replace(/\/$/, '');
-    return fetch(baseUrl + '/attempts?key=' + encodeURIComponent(identityKey), {
-      method: 'GET'
-    })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(function (remote) {
-        // 取遠端與本機較大值，防止單邊清空紀錄
-        return {
-          practice: Math.max(localCounts.practice, Number(remote.practice || 0)),
-          formal: Math.max(localCounts.formal, Number(remote.formal || 0)),
-          source: 'remote+local'
-        };
-      })
-      .catch(function () {
-        return localCounts;
-      });
+    // 遠端 /attempts 係管理員專用（需 ARCHIVE_KEY），候選人頁唔查詢、不將姓名電話電郵放 URL。
+    // 次數以本機紀錄為準；紀錄上傳經 POST / 寫入私人 repo。
+    return Promise.resolve(localCounts);
   }
 
   function getSelectedMode() {
@@ -1656,7 +1640,7 @@
   // 請填寫下方 Cloudflare Worker 轉發網址（由 Worker 使用密鑰將 JSON 寫入私有倉庫）。
   var ARCHIVE_CONFIG = {
     enabled: true,
-    endpoint: '' // 例：'https://typing-archive.your-name.workers.dev'
+    endpoint: 'https://typing-archive.chowszesing.workers.dev'
   };
 
   function setArchiveStatus(type, msg) {
