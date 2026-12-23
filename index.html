@@ -496,6 +496,7 @@
       margin-bottom: 8px;
     }
 
+    .best-table{width:100%;border-collapse:collapse;font-size:14px}.best-table th,.best-table td{border:1px solid #cbd5e1;padding:8px;text-align:center}.best-table th{background:#eff6ff}
     .archive-status {
       margin: 12px 0 16px;
       padding: 10px 14px;
@@ -570,7 +571,7 @@
           </label>
           <label class="mode-option" id="modeFormalLabel">
             <input type="radio" name="testMode" value="formal" id="modeFormal">
-            正式測驗（計入正式紀錄，每人最多 3 次）
+            正式測驗（共 3 次；中文、英文、Word、Excel 每部分取 3 次最高分作最終結果）
           </label>
         </div>
         <div class="attempt-meta">
@@ -1635,6 +1636,61 @@
     }
   });
 
+
+  // ===== 最高分計算（4 部分 × 3 次正式測驗）=====
+  // 分數定義：打字 = 速度（準確率另行顯示，不計入分數）；Word/Excel = 通過項目/3×100 分（滿分 100）
+  function computePartScores(data) {
+    function eff(t){ return Number((t&&t.speed)||0); }
+    return {
+      zhTyping: eff(data.typingZh),
+      enTyping: eff(data.typingEn),
+      word: Math.round(((data.word&&data.word.passedCount)||0) / 3 * 10000) / 100,
+      excel: Math.round(((data.excel&&data.excel.passedCount)||0) / 3 * 10000) / 100
+    };
+  }
+  var PART_LABELS = { zhTyping:'中文打字（字/分）', enTyping:'英文打字（WPM）', word:'Word（分）', excel:'Excel（分）' };
+  function computeBestScores(attemptScoresList) {
+    var best = { zhTyping:0, enTyping:0, word:0, excel:0 };
+    (attemptScoresList||[]).forEach(function(scores){
+      if(!scores) return;
+      Object.keys(best).forEach(function(k){
+        var v = Number(scores[k])||0;
+        if (v > best[k]) best[k] = v;
+      });
+    });
+    return best;
+  }
+  function buildFinalResult(attemptScoresList) {
+    var list = (attemptScoresList||[]).filter(Boolean);
+    var best = computeBestScores(list);
+    var total = Math.round((best.zhTyping+best.enTyping+best.word+best.excel)*100)/100;
+    return {
+      attemptsCompleted: list.length,
+      attemptsRemaining: Math.max(0, 3 - list.length),
+      isFinal: list.length >= 3,
+      bestScores: best,
+      totalBestScore: total,
+      scoringRule: '每部分取 3 次正式測驗最高分；打字分=速度（準確率另行顯示），Word/Excel分=通過項目/3×100（滿分100），總分=4部分最高分之和'
+    };
+  }
+  function getFormalAttemptScores(identityKey) {
+    var map = readLocalAttempts();
+    var rec = map[identityKey] || { records: [] };
+    return (rec.records||[]).filter(function(r){ return r.mode==='formal' && r.partScores; })
+      .map(function(r){ return r.partScores; });
+  }
+  function renderBestCard(finalResult) {
+    var rows = Object.keys(PART_LABELS).map(function(k){
+      return '<tr><td>'+PART_LABELS[k]+'</td><td><strong>'+finalResult.bestScores[k]+'</strong></td></tr>';
+    }).join('');
+    var title = finalResult.isFinal ? '最終結果（3 次完成，每部分取最高分）' : '目前最高分（已完成 '+finalResult.attemptsCompleted+'/3 次，尚餘 '+finalResult.attemptsRemaining+' 次）';
+    return '<div class="report-card" style="grid-column:1/-1;"><h3>'+title+'</h3>'+
+      '<table class="best-table"><thead><tr><th>部分</th><th>'+(finalResult.isFinal?'最終分數（最高分）':'目前最高分')+'</th></tr></thead><tbody>'+rows+
+      '<tr><td><strong>總分（4 部分最高分之和）</strong></td><td><strong>'+finalResult.totalBestScore+'</strong></td></tr></tbody></table>'+
+      (finalResult.isFinal ? '<p>已完成 3 次正式測驗，以上為最終結果。</p>' : '<p>請刷新頁面進行下一次正式測驗；每部分最終只取最高分，低分不會拉低結果。</p>')+'</div>';
+  }
+  window.__bestScoreTest = { computePartScores:computePartScores, computeBestScores:computeBestScores, buildFinalResult:buildFinalResult };
+
   // ===== GitHub 私有倉庫自動備份設定 =====
   // 注意：基於個人資料安全，切勿將 GitHub Token 直接寫入前端 HTML。
   // 請填寫下方 Cloudflare Worker 轉發網址（由 Worker 使用密鑰將 JSON 寫入私有倉庫）。
@@ -1745,12 +1801,29 @@
         antiCheat: Object.assign({}, antiCheat)
       };
 
+      // 最高分：正式測驗計入本機歷次 partScores
+      var partScores = computePartScores(lastReportData);
+      lastReportData.partScores = partScores;
+      var finalResult = null;
+      if (selectedMode === 'formal') {
+        var priorScores = getFormalAttemptScores(identityKey);
+        finalResult = buildFinalResult(priorScores.concat([partScores]));
+        lastReportData.bestScores = finalResult.bestScores;
+        lastReportData.finalResult = finalResult;
+      } else {
+        lastReportData.bestScores = null;
+        lastReportData.finalResult = null;
+      }
       // 先寫入本機紀錄
       saveAttemptLocal(identityKey, selectedMode, {
         submittedAt: nowStr,
+        mode: selectedMode,
         attemptNumber: attemptNumber,
         zhSpeed: lastReportData.typingZh.speed,
-        enSpeed: lastReportData.typingEn.speed
+        enSpeed: lastReportData.typingEn.speed,
+        partScores: partScores,
+        bestScores: lastReportData.bestScores,
+        finalResult: finalResult
       });
       updateAttemptStatusUI(false);
 
@@ -1794,6 +1867,7 @@
           '總耗時：<strong>' + formatMMSS(sectionDurationsSec.total) + '</strong>' +
         '</div>';
 
+      if (finalResult) grid.innerHTML += renderBestCard(finalResult);
       var reportPanel = document.getElementById('finalReport');
       reportPanel.classList.add('show');
       reportPanel.scrollIntoView({ behavior: 'smooth' });
